@@ -641,6 +641,40 @@ export default function PortfolioPage() {
           color: #7dd3fc;
         }
 
+        .portfolio-mobile-menu-panel {
+          max-height: 0;
+          margin-top: 0 !important;
+          padding: 0 10px !important;
+          overflow: hidden;
+          opacity: 0;
+          transform: translateY(-6px);
+          visibility: hidden;
+          transition:
+            max-height 260ms ease,
+            margin-top 260ms ease,
+            padding 260ms ease,
+            opacity 180ms ease,
+            transform 180ms ease,
+            visibility 0s linear 260ms;
+        }
+
+        .portfolio-mobile-menu-panel.is-open {
+          max-height: min(80vh, 680px);
+          margin-top: 8px !important;
+          padding: 10px !important;
+          overflow-y: auto;
+          opacity: 1;
+          transform: translateY(0);
+          visibility: visible;
+          transition:
+            max-height 260ms ease,
+            margin-top 260ms ease,
+            padding 260ms ease,
+            opacity 180ms ease,
+            transform 180ms ease,
+            visibility 0s;
+        }
+
         .portfolio-mobile-nav {
           display: none;
           flex-direction: column;
@@ -669,6 +703,38 @@ export default function PortfolioPage() {
           background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.1));
           color: #ffffff;
           box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.12);
+        }
+
+        .portfolio-mobile-menu-extras {
+          display: grid;
+          gap: 8px;
+          margin-top: 10px;
+          padding-top: 12px;
+          border-top: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        .portfolio-mobile-menu-contact {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px 14px;
+        }
+
+        .portfolio-mobile-menu-contact a {
+          color: #cbd5e1;
+          font-size: 13px;
+          text-decoration: none;
+          overflow-wrap: anywhere;
+        }
+
+        .portfolio-mobile-menu-contact a:hover {
+          color: #7dd3fc;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .portfolio-mobile-menu-panel,
+          .portfolio-mobile-menu-panel.is-open {
+            transition: none;
+          }
         }
 
         .careerpilot-showcase-section {
@@ -2399,7 +2465,7 @@ export default function PortfolioPage() {
           }
 
           .portfolio-header-shell {
-            height: 58px !important;
+            height: 60px !important;
             border-radius: 999px !important;
           }
 
@@ -2550,14 +2616,46 @@ export default function PortfolioPage() {
             display: flex !important;
             margin-left: auto;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-end;
             gap: 8px;
+          }
+
+          .portfolio-header-brand {
+            gap: 8px !important;
+            min-width: 0;
+          }
+
+          .portfolio-header-brand > span {
+            font-size: 16px !important;
+          }
+
+          .portfolio-brand-mark {
+            width: 36px !important;
+            height: 36px !important;
+            flex: 0 0 36px;
+          }
+
+          .portfolio-mobile-hire-btn {
+            width: 88px;
+            min-height: 40px;
+            padding: 0 10px;
+            font-size: 11px;
+            letter-spacing: 0.03em;
           }
 
           .portfolio-mobile-menu-toggle {
             display: inline-flex !important;
             align-items: center;
             justify-content: center;
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            border-radius: 12px;
+          }
+
+          .portfolio-mobile-menu-extras .portfolio-resume-button {
+            width: 100%;
+            min-height: 40px;
           }
 
           .portfolio-mobile-nav {
@@ -2735,6 +2833,7 @@ export default function PortfolioPage() {
         >
           <a
             href="#home"
+            className="portfolio-header-brand"
             style={{
               display: "flex",
               alignItems: "center",
@@ -2797,16 +2896,6 @@ export default function PortfolioPage() {
 
           <div className="portfolio-mobile-header-actions">
             <a
-              href="/Manish_resumeB26.pdf"
-              download="Manish_resumeB26.pdf"
-              className="portfolio-resume-button"
-              onClick={() => setMenuOpen(false)}
-              aria-label="Download resume PDF"
-            >
-              <i className="fa-solid fa-download" aria-hidden="true" />
-              Resume
-            </a>
-            <a
               href="#contact"
               className="portfolio-mobile-hire-btn"
               onClick={() => setMenuOpen(false)}
@@ -2815,6 +2904,7 @@ export default function PortfolioPage() {
             </a>
             <button
               type="button"
+              aria-controls="portfolio-mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
@@ -2825,41 +2915,62 @@ export default function PortfolioPage() {
           </div>
         </div>
 
-        {menuOpen && (
-          <div
-            className="portfolio-mobile-menu-panel"
-            style={{
-              maxWidth: "1280px",
-              width: "calc(100% - 48px)",
-              margin: "8px auto 0",
-              padding: "10px",
-              borderRadius: "22px",
-              border: "1px solid rgba(148, 163, 184, 0.12)",
-              background: "rgba(11, 15, 25, 0.94)",
-              boxShadow: "0 16px 38px rgba(2, 6, 23, 0.32)",
-              backdropFilter: "blur(18px)",
-              pointerEvents: "auto",
-            }}
+        <div
+          id="portfolio-mobile-menu"
+          className={`portfolio-mobile-menu-panel ${menuOpen ? "is-open" : ""}`}
+          aria-hidden={!menuOpen}
+          inert={!menuOpen}
+          style={{
+            maxWidth: "1280px",
+            width: "calc(100% - 48px)",
+            margin: "8px auto 0",
+            padding: "10px",
+            borderRadius: "22px",
+            border: "1px solid rgba(148, 163, 184, 0.12)",
+            background: "rgba(11, 15, 25, 0.94)",
+            boxShadow: "0 16px 38px rgba(2, 6, 23, 0.32)",
+            backdropFilter: "blur(18px)",
+            pointerEvents: "auto",
+          }}
+        >
+          <nav
+            className="portfolio-mobile-nav"
+            aria-label="Mobile navigation"
+            style={{ display: "flex" }}
           >
-            <nav
-              className="portfolio-mobile-nav"
-              aria-label="Mobile navigation"
-              style={{ display: "flex" }}
+            {portfolioNav.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`portfolio-mobile-nav-link ${activeSection === item.label ? "active" : ""}`}
+                aria-current={activeSection === item.label ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <div className="portfolio-mobile-menu-extras">
+            <a
+              href="/Manish_resumeB26.pdf"
+              download="Manish_resumeB26.pdf"
+              className="portfolio-resume-button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Download resume PDF"
             >
-              {portfolioNav.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className={`portfolio-mobile-nav-link ${activeSection === item.label ? "active" : ""}`}
-                  aria-current={activeSection === item.label ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
+              <i className="fa-solid fa-download" aria-hidden="true" />
+              Download Resume
+            </a>
+            <div className="portfolio-mobile-menu-contact" aria-label="Contact options">
+              <a href="mailto:manish25er@gmail.com" onClick={() => setMenuOpen(false)}>
+                <i className="fa-regular fa-envelope" aria-hidden="true" /> Email
+              </a>
+              <a href="tel:+917087338600" onClick={() => setMenuOpen(false)}>
+                <i className="fa-solid fa-phone" aria-hidden="true" /> Call
+              </a>
+            </div>
           </div>
-        )}
+        </div>
       </header>
 
       <main style={{ position: "relative", zIndex: 10 }}>
