@@ -32,7 +32,7 @@ const skillGroups = [
   },
   {
     title: "Backend",
-    items: ["PHP", "Laravel", "Node.js", "REST APIs"],
+    items: ["PHP", "Laravel", "REST APIs"],
     icon: "⚙️",
     color: "emerald",
   },
@@ -83,7 +83,7 @@ const projects = [
     category: "Gym & Fitness Platform",
     description:
       "A modern fitness brand landing page and gym membership experience built to promote training programs, coaching, and healthy lifestyle goals.",
-    technologies: ["React.js", "Node.js", "Responsive UI"],
+    technologies: ["React.js", "Responsive UI"],
     image: gymProjectImage,
     liveUrl: "https://fitflowfz.manish25er.workers.dev/",
     githubUrl: "https://github.com/manish25er-2003/Fitflowfz",
@@ -106,7 +106,7 @@ const projects = [
     category: "Rental Property Platform",
     description:
       "A modern rental discovery platform for searching, comparing, and booking rooms and apartments with a premium property browsing experience.",
-    technologies: ["React.js", "Node.js", "MongoDB", "REST API"],
+    technologies: ["React.js", "MongoDB", "REST API"],
     image: roomSpotProjectImage,
     liveUrl: "https://roomspot.manish25er.workers.dev/",
     githubUrl: "https://github.com/manish25er-2003/RoomSpot",
@@ -3188,6 +3188,30 @@ export default function PortfolioPage() {
             margin-bottom: 24px;
           }
         }
+
+        #experience .experience-timeline-card .experience-company,
+        #education .experience-timeline-card .experience-company {
+          font-family: inherit !important;
+          font-size: 14px !important;
+          font-style: normal;
+          font-weight: 500 !important;
+          line-height: 1.5 !important;
+          letter-spacing: normal !important;
+        }
+
+        #experience .experience-timeline-card .experience-description,
+        #education .experience-timeline-card .experience-description,
+        #experience .experience-detail-list li,
+        #education .experience-detail-list li,
+        #experience .experience-highlight-panel .experience-highlight-label,
+        #education .experience-highlight-panel .experience-highlight-label {
+          font-family: inherit !important;
+          font-size: 14px !important;
+          font-style: normal;
+          font-weight: 400 !important;
+          line-height: 1.5 !important;
+          letter-spacing: normal !important;
+        }
       `}</style>
 
       <header
@@ -4154,7 +4178,7 @@ export default function PortfolioPage() {
                   icon: "◫",
                 },
                 {
-                  value: "Laravel • PHP • React • Node.js",
+                  value: "Laravel • PHP • React",
                   label: "",
                   sub: "",
                   icon: "🧩",
