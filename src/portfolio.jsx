@@ -234,34 +234,32 @@ const careerPilotLaptopScreens = [
 
 const experience = [
   {
-    title: "Software Engineer Intern",
-    company: "ThinkNext",
-    period: "January 2025 – September 2025 · 9 months",
-    status: "Intern",
-    description:
-      "Built web features with PHP, Laravel, MySQL, and JavaScript.",
-    icon: "💼",
-    logo: "TN",
-    logoBg: "linear-gradient(135deg, #0f172a, #1d4ed8)",
-    badgeBg: "rgba(96, 165, 250, 0.12)",
-    badgeColor: "#dbeafe",
-    roleTag: "Web Developer",
-    skills: ["PHP", "Laravel", "MySQL", "JavaScript", "HTML & CSS"],
-  },
-  {
     title: "Full-Stack Developer",
     company: "Binary Data",
     period: "December 2025 – Present",
     status: "Current",
     description:
       "Developing full-stack interfaces, APIs, and database features.",
-    icon: "⭐",
+    details: [
+      "Building application features with PHP, Laravel, and JavaScript.",
+      "Working with REST APIs and database-backed functionality.",
+    ],
     logo: "BD",
-    logoBg: "linear-gradient(135deg, #0f172a, #10b981)",
-    badgeBg: "rgba(16, 185, 129, 0.12)",
-    badgeColor: "#d1fae5",
-    roleTag: "Full-Stack Developer",
     skills: ["PHP", "Laravel", "JavaScript", "REST API", "Git"],
+  },
+  {
+    title: "Software Engineer Intern",
+    company: "ThinkNext",
+    period: "January 2025 – September 2025 · 9 months",
+    status: "Intern",
+    description:
+      "Built web features with PHP, Laravel, MySQL, and JavaScript.",
+    details: [
+      "Contributed to web application features using PHP and Laravel.",
+      "Worked with MySQL and JavaScript across the development stack.",
+    ],
+    logo: "TN",
+    skills: ["PHP", "Laravel", "MySQL", "JavaScript", "HTML & CSS"],
   },
 ];
 
@@ -1455,14 +1453,6 @@ export default function PortfolioPage() {
           overflow: hidden;
         }
 
-        .education-section::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background-image: radial-gradient(circle at 10% 15%, rgba(59,130,246,0.18), transparent 30%), radial-gradient(circle at 90% 8%, rgba(59,130,246,0.16), transparent 30%);
-          pointer-events: none;
-        }
-
         .education-shell {
           position: relative;
           z-index: 1;
@@ -1512,7 +1502,7 @@ export default function PortfolioPage() {
         input, textarea, select { font-size: var(--type-label) !important; font-weight: 400 !important; }
         .portfolio-desktop-nav a, .portfolio-mobile-nav-link { font-size: var(--type-label); font-weight: 600; }
         .experience-section-subtitle, .education-subtitle { font-size: var(--type-body) !important; line-height: var(--line-body) !important; }
-        .education-overview-header h4, .experience-journey-panel h4 { font-size: var(--type-card-heading) !important; }
+        .education-overview-header h4 { font-size: var(--type-card-heading) !important; }
         .education-card-title { font-size: var(--type-card-heading) !important; font-weight: 800 !important; line-height: var(--line-heading) !important; }
         .education-card-subtitle, .experience-company { font-size: var(--type-organization) !important; font-weight: 600 !important; line-height: 1.45 !important; }
         .experience-role { font-size: var(--type-subheading) !important; font-weight: 600 !important; line-height: 1.45 !important; }
@@ -1586,7 +1576,7 @@ export default function PortfolioPage() {
         .education-quote-card:hover,
         .education-metric-box:hover,
         .education-card:hover,
-        .experience-journey-panel:hover,
+        .experience-highlight-panel:hover,
         .experience-timeline-card:hover {
           transform: translateY(-3px);
           border-color: rgba(96, 165, 250, 0.36);
@@ -1867,145 +1857,443 @@ export default function PortfolioPage() {
 
         .experience-grid {
           display: grid;
-          grid-template-columns: 0.95fr 1.05fr;
+          grid-template-columns: minmax(210px, 0.55fr) minmax(0, 1.45fr);
           gap: 24px;
-          max-width: 1180px;
+          max-width: 1100px;
           margin: 0 auto;
           align-items: stretch;
         }
 
-        .experience-journey-panel,
+        .experience-highlight-panel,
         .experience-timeline-card {
-          background: rgba(15, 23, 42, 0.72);
-          border: 1px solid rgba(96, 165, 250, 0.22);
-          border-radius: 18px;
-          box-shadow: 0 8px 30px rgba(37, 99, 235, 0.10);
-          transition: all 0.3s ease;
+          border: 1px solid rgba(125, 150, 190, 0.14);
+          border-radius: 14px;
+          background: linear-gradient(145deg, rgba(17, 26, 42, 0.96), rgba(13, 20, 33, 0.96));
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+          transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
         }
 
-        .experience-timeline-card {
-          min-height: 270px;
+        .experience-highlight-panel {
           display: flex;
           flex-direction: column;
+          padding: 12px 14px;
         }
 
-        .experience-card-skills {
-          margin-top: auto;
-          padding-top: 12px;
-          border-top: 1px solid rgba(148, 163, 184, 0.14);
+        .experience-highlight-heading {
+          margin: 0;
+          color: #8d9bb0;
+          font-size: 8px !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .experience-highlight-list {
+          display: grid;
+          gap: 5px;
+          margin-top: 9px;
+        }
+
+        .experience-highlight-tech-box {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 5px;
+          min-width: 0;
+          margin-top: 12px;
+          padding: 10px;
+          border: 1px solid rgba(148, 163, 184, 0.14);
+          border-radius: 12px;
+          background: rgba(15, 23, 42, 0.35);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .experience-highlight-tech-box span {
+          padding: 3px 6px;
+          border: 1px solid rgba(148, 163, 184, 0.12);
+          border-radius: 999px;
+          background: rgba(148, 163, 184, 0.07);
+          color: #9eabc0;
+          font-size: 10px;
+          line-height: 1.3;
+          white-space: nowrap;
+        }
+
+        .experience-highlight-item {
+          display: grid;
+          gap: 2px;
+          padding-bottom: 4px;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .experience-highlight-item:last-child {
+          padding-bottom: 0;
+          border-bottom: 0;
+        }
+
+        .experience-highlight-value {
+          color: #f1f5f9;
+          font-size: 11px;
+          font-weight: 700;
+          line-height: 1.2;
+        }
+
+        .experience-highlight-label {
+          color: #8d9bb0;
+          font-size: 8px;
+          line-height: 1.2;
+        }
+
+        .experience-highlight-quote {
+          margin: auto 0 0;
+          padding: 8px 0 0 7px;
+          border-left: 2px solid #6366f1;
+          color: #aab6c9;
+          font-size: 8px !important;
+          font-style: italic;
+          line-height: 1.35 !important;
         }
 
         .experience-timeline-shell {
           position: relative;
-          padding-left: 64px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          padding-left: 22px;
         }
 
         .experience-timeline-line {
-          display: block;
           position: absolute;
-          left: 46px;
-          top: 30px;
-          bottom: 30px;
+          top: 16px;
+          bottom: 16px;
+          left: 4px;
           width: 2px;
           border-radius: 99px;
-          background: linear-gradient(180deg, #60a5fa, rgba(96,165,250,.24));
+          background: linear-gradient(180deg, #34d399, #6366f1 52%, #fb7185);
         }
 
         .experience-timeline-item {
           position: relative;
-          display: grid;
-          grid-template-columns: 52px minmax(0, 1fr);
-          gap: 12px;
-          align-items: center;
-          margin-bottom: 18px;
+          min-width: 0;
         }
 
         .experience-timeline-dot {
           position: absolute;
-          left: -24px;
-          top: 50%;
-          width: 10px;
-          height: 10px;
-          transform: translateY(-50%);
+          z-index: 1;
+          top: 17px;
+          left: -21px;
+          width: 9px;
+          height: 9px;
+          border: 2px solid #0b0f19;
           border-radius: 50%;
-          border: 2px solid rgba(11, 15, 25, 0.9);
-          z-index: 1;
         }
 
-        .experience-timeline-icon {
-          width: 50px;
-          height: 50px;
-          display: grid;
-          place-items: center;
-          border-radius: 15px;
-          position: relative;
-          z-index: 1;
-          background: #eaf4ff;
-          color: #2563a8;
-          border: 1px solid #b8d8fb;
-          box-shadow: 0 5px 16px rgba(37,99,235,.15);
-          font-size: 21px;
-          transition: box-shadow .22s ease, transform .22s ease;
-        }
-
-        .experience-timeline-icon:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 8px 22px rgba(37,99,235,.26);
-        }
-
-        .experience-journey-panel,
         .experience-timeline-card {
-          background: #111c2d;
+          min-height: 0;
+          padding: 18px 20px;
         }
 
-        .experience-journey-list {
+        .experience-card-head,
+        .experience-card-main {
           display: flex;
-          flex-direction: column;
+          align-items: center;
+        }
+
+        .experience-card-head {
+          justify-content: space-between;
           gap: 10px;
+          margin-bottom: 12px;
         }
 
-        .experience-journey-item {
-          display: flex;
-          align-items: flex-start;
+        .experience-card-main {
+          min-width: 0;
           gap: 12px;
-          padding: 12px;
-          border-radius: 14px;
-          background: #142238;
-          border: 1px solid rgba(96, 165, 250, 0.16);
-          transition: border-color .2s ease, background .2s ease, transform .2s ease;
         }
 
-        .experience-journey-item:hover {
-          background: #172943;
-          border-color: rgba(96, 165, 250, 0.34);
-          transform: translateY(-1px);
-        }
-
-        .experience-journey-item-icon {
+        .experience-company-mark {
+          display: grid;
           width: 36px;
           height: 36px;
-          display: grid;
-          place-items: center;
           flex: 0 0 36px;
-          border-radius: 11px;
-          color: #7dd3fc;
-          background: rgba(59, 130, 246, 0.16);
-          border: 1px solid rgba(96, 165, 250, 0.28);
+          place-items: center;
+          border-radius: 8px;
+          color: #fff;
+          font-size: 12px;
+          font-weight: 800;
         }
 
-        .experience-journey-item-copy { min-width: 0; flex: 1; }
-        .experience-journey-item-title {
-          color: #dbeafe;
-          font-size: var(--type-body);
-          font-weight: 600;
-          line-height: 1.5;
+        .experience-card-title-group {
+          min-width: 0;
         }
-        .experience-journey-item-sub {
-          margin-top: 4px;
-          color: #aebed2;
-          font-size: var(--type-metadata);
-          font-weight: 400;
-          line-height: 1.5;
+
+        .experience-timeline-card .experience-company {
+          color: #aab6c9;
+          font-size: 9px !important;
+          font-weight: 500 !important;
+          line-height: 1.3 !important;
+        }
+
+        .experience-timeline-card .experience-role {
+          margin-top: 1px;
+          color: #f1f5f9;
+          font-size: 11px !important;
+          font-weight: 650 !important;
+          line-height: 1.3 !important;
+        }
+
+        .experience-timeline-card .experience-period {
+          margin-top: 2px;
+          color: #8492a8;
+          font-size: 8px !important;
+          font-weight: 400 !important;
+          line-height: 1.3;
+        }
+
+        .experience-timeline-card .experience-status {
+          flex: 0 0 auto;
+          padding: 4px 8px;
+          border-radius: 999px;
+          font-size: 9px !important;
+          font-weight: 600 !important;
+          line-height: 1.3;
+        }
+
+        .experience-timeline-card .experience-description {
+          position: relative;
+          margin: 0 0 8px;
+          padding-left: 9px;
+          color: #c3ccda;
+          font-size: 8px !important;
+          line-height: 1.3 !important;
+        }
+
+        .experience-timeline-card .experience-description::before {
+          position: absolute;
+          left: 0;
+          color: #8795aa;
+          content: "•";
+        }
+
+        .experience-detail-list {
+          display: grid;
+          gap: 5px;
+          margin: 0 0 12px;
+          padding: 0;
+          list-style: none;
+        }
+
+        .experience-detail-list li {
+          position: relative;
+          padding-left: 9px;
+          color: #c3ccda;
+          font-size: 8px;
+          line-height: 1.4;
+        }
+
+        .experience-detail-list li::before {
+          position: absolute;
+          left: 0;
+          color: #8795aa;
+          content: "•";
+        }
+
+        .experience-card-skills {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+
+        .experience-timeline-card .experience-skill {
+          padding: 2px 6px;
+          border: 1px solid rgba(148, 163, 184, 0.12);
+          border-radius: 999px;
+          background: rgba(148, 163, 184, 0.07);
+          color: #9eabc0;
+          font-size: 8px !important;
+          font-weight: 500 !important;
+          line-height: 1.3;
+        }
+
+        .experience-section-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: 4px;
+          padding: 3px 8px;
+          border: 1px solid rgba(96, 165, 250, 0.22);
+          border-radius: 999px;
+          background: rgba(59, 130, 246, 0.1);
+          color: #a9c8ff;
+          font-size: 8px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .experience-section-intro {
+          margin-bottom: 10px;
+          text-align: center;
+        }
+
+        .experience-heading {
+          margin: 0;
+          color: #f8fafc;
+          font-size: clamp(24px, 3vw, 32px) !important;
+          font-weight: 700 !important;
+          letter-spacing: -0.035em !important;
+          line-height: 1.2 !important;
+        }
+
+        #experience .portfolio-section-title.experience-heading {
+          margin: 0 !important;
+          font-size: clamp(18px, 3.8vw, 30px) !important;
+        }
+
+        #education .portfolio-section-title.experience-heading {
+          margin: 0 !important;
+          font-size: clamp(18px, 3.8vw, 30px) !important;
+        }
+
+        #experience .experience-highlight-quote {
+          font-size: 8px !important;
+          line-height: 1.3 !important;
+        }
+
+        #education .experience-highlight-quote {
+          font-size: 8px !important;
+          line-height: 1.3 !important;
+        }
+
+        #experience .experience-section-subtitle {
+          max-width: 600px;
+          margin: 5px auto 0;
+          color: #929eb1;
+          font-size: 10px !important;
+          line-height: 1.4 !important;
+        }
+
+        #education .experience-section-subtitle {
+          max-width: 600px;
+          margin: 5px auto 0;
+          color: #929eb1;
+          font-size: 10px !important;
+          line-height: 1.4 !important;
+        }
+
+        #experience .experience-grid {
+          grid-template-columns: minmax(145px, 0.48fr) minmax(0, 1.52fr);
+          gap: 16px;
+        }
+
+        #education {
+          scroll-margin-top: 84px;
+        }
+
+        #education .experience-grid {
+          grid-template-columns: minmax(145px, 0.48fr) minmax(0, 1.52fr);
+          gap: 16px;
+        }
+
+        #experience .experience-timeline-shell {
+          padding-left: 22px;
+        }
+
+        #education .experience-timeline-shell {
+          padding-left: 22px;
+        }
+
+        #experience .experience-timeline-line {
+          left: 4px;
+        }
+
+        #education .experience-timeline-line {
+          left: 4px;
+        }
+
+        #experience .experience-timeline-item {
+          display: block;
+          margin: 0 !important;
+        }
+
+        #education .experience-timeline-item {
+          display: block;
+          margin: 0 !important;
+        }
+
+        #experience .experience-timeline-dot {
+          left: -21px;
+        }
+
+        #education .experience-timeline-dot {
+          left: -21px;
+        }
+
+        #experience .experience-timeline-icon {
+          display: none;
+        }
+
+        .education-company-mark {
+          overflow: hidden;
+          padding: 3px;
+          border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .education-company-mark img {
+          width: 100%;
+          height: 100%;
+          border-radius: 6px;
+          object-fit: contain;
+        }
+
+        @media (max-width: 480px) {
+          #experience .portfolio-section-title.experience-heading,
+          #education .portfolio-section-title.experience-heading {
+            font-size: 26px !important;
+          }
+
+          #experience .experience-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+
+          #education .experience-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+
+          #experience .experience-highlight-panel {
+            padding: 16px;
+          }
+
+          #experience .experience-timeline-card .experience-description {
+            font-size: 10px !important;
+          }
+
+          #experience .experience-timeline-card .experience-role {
+            font-size: 12px !important;
+          }
+
+          #experience .experience-timeline-card .experience-skill {
+            font-size: 9px !important;
+          }
+
+          #experience .experience-highlight-value {
+            font-size: 14px;
+          }
+
+          #experience .experience-timeline-shell {
+            padding-left: 20px;
+          }
+
+          #experience .experience-timeline-line {
+            left: 3px;
+          }
+
+          #experience .experience-timeline-dot {
+            left: -19px;
+          }
+
+          #experience .experience-timeline-card,
+          #education .experience-timeline-card {
+            padding: 16px;
+          }
         }
 
         .experience-timeline-card,
@@ -2496,8 +2784,14 @@ export default function PortfolioPage() {
           .contact-submit { width: 100%; }
 
           #experience {
-            padding-top: 64px !important;
-            padding-bottom: 64px !important;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+            margin-bottom: 24px;
+          }
+
+          #education {
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
           }
 
           .experience-section-title,
@@ -2742,19 +3036,6 @@ export default function PortfolioPage() {
           .experience-timeline-line { left: 8px; }
           .experience-timeline-dot { left: -18px; }
           .experience-timeline-card { min-width: 0; }
-          .experience-company {
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-            font-size: 16px !important;
-            line-height: 1.3 !important;
-            white-space: normal !important;
-            overflow: hidden !important;
-            overflow-wrap: normal;
-            text-overflow: ellipsis !important;
-          }
-          .experience-journey-item { gap: 10px; padding: 10px; }
-          .experience-journey-item-icon { width: 34px; height: 34px; flex-basis: 34px; }
           .experience-section-subtitle { font-size: var(--type-body) !important; }
           .experience-description { font-size: var(--type-body) !important; line-height: var(--line-body) !important; }
           .experience-period { font-size: var(--type-metadata) !important; flex-wrap: wrap; }
@@ -2806,6 +3087,105 @@ export default function PortfolioPage() {
           .experience-grid,
           .education-layout {
             gap: 16px;
+          }
+        }
+
+        #experience .experience-timeline-card .experience-role,
+        #education .experience-timeline-card .experience-role {
+          font-size: 21px !important;
+        }
+
+        #experience .experience-timeline-card .experience-company,
+        #education .experience-timeline-card .experience-company,
+        #experience .experience-timeline-card .experience-description,
+        #education .experience-timeline-card .experience-description,
+        #experience .experience-detail-list li,
+        #education .experience-detail-list li {
+          font-size: 14px !important;
+        }
+
+        #experience .experience-highlight-panel .experience-highlight-heading,
+        #education .experience-highlight-panel .experience-highlight-heading,
+        #experience .experience-highlight-panel .experience-highlight-value,
+        #education .experience-highlight-panel .experience-highlight-value {
+          font-size: 21px !important;
+        }
+
+        #experience .experience-highlight-panel .experience-highlight-label,
+        #education .experience-highlight-panel .experience-highlight-label,
+        #experience .experience-highlight-panel .experience-highlight-quote,
+        #education .experience-highlight-panel .experience-highlight-quote {
+          font-size: 14px !important;
+        }
+
+        @media (max-width: 480px) {
+          #experience .experience-timeline-card .experience-role,
+          #education .experience-timeline-card .experience-role,
+          #experience .experience-highlight-panel .experience-highlight-heading,
+          #education .experience-highlight-panel .experience-highlight-heading,
+          #experience .experience-highlight-panel .experience-highlight-value,
+          #education .experience-highlight-panel .experience-highlight-value {
+            font-size: 19px !important;
+          }
+        }
+
+        @media (max-width: 767px) {
+          #home {
+            padding-bottom: 32px !important;
+          }
+
+          main > section:not(#home) {
+            padding-top: 32px !important;
+            padding-bottom: 32px !important;
+          }
+
+          main > section + section {
+            margin-top: 24px;
+          }
+
+          #experience {
+            margin-bottom: 0 !important;
+          }
+
+          #experience .experience-section-intro,
+          #education .experience-section-intro,
+          #skills > div > div:first-child,
+          #ai-tools > div > div:first-child,
+          #projects > div:nth-child(2) > div:first-child,
+          #contact > div > div:first-child {
+            margin-bottom: 24px !important;
+          }
+
+          .about-layout,
+          .about-highlight-cards,
+          .my-approach-grid,
+          .experience-grid,
+          .experience-timeline-shell,
+          #skills > div > div:nth-child(2),
+          #ai-tools > div > div:nth-child(2),
+          .projects-grid,
+          .contact-layout,
+          .contact-form-fields {
+            gap: 16px !important;
+          }
+
+          .about-highlight-cards {
+            margin-top: 24px;
+          }
+
+          .careerpilot-showcase-layout {
+            gap: 24px;
+            padding-top: 0;
+            padding-bottom: 0;
+          }
+
+          .careerpilot-laptop-shell {
+            padding-top: 0;
+            padding-bottom: 0;
+          }
+
+          .careerpilot-laptop-heading {
+            margin-bottom: 24px;
           }
         }
       `}</style>
@@ -3873,367 +4253,120 @@ export default function PortfolioPage() {
               padding: "0 24px",
             }}
           >
-            <div style={{ textAlign: "center", marginBottom: "42px" }}>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "8px",
-                  padding: "10px 18px",
-                  borderRadius: "9999px",
-                  border: "1px solid rgba(96, 165, 250, 0.6)",
-                  background: "rgba(15, 23, 42, 0.7)",
-                  color: "#dbeafe",
-                  marginBottom: "22px",
-                  fontSize: "14px",
-                  fontWeight: "700",
-                }}
-              >
+            <header className="experience-section-intro">
+              <div className="experience-section-badge">
                 <i
                   className="fa-solid fa-briefcase"
-                  style={{ color: "#7dd3fc" }}
+                  aria-hidden="true"
                 />
-                <span>Work Experience</span>
+                <span>Experience</span>
               </div>
-
-              <h3 className="portfolio-section-title"
-                style={{
-                  fontSize: "clamp(2.2rem, 3.5vw, 3.2rem)",
-                  fontWeight: "800",
-                  letterSpacing: "-0.06em",
-                  color: "white",
-                  margin: 0,
-                  lineHeight: 1.06,
-                }}
-              >
-                My Work <span style={{ color: "#60a5fa" }}>Experience</span>
+              <h3 className="portfolio-section-title experience-heading">
+                My Work Experience
               </h3>
-
-              <p
-                className="experience-section-subtitle"
-                style={{
-                  maxWidth: "760px",
-                  margin: "18px auto 0",
-                  color: "#cbd5e1",
-                  fontSize: "18px",
-                  lineHeight: 1.5,
-                  fontWeight: 400,
-                }}
-              >
-                Hands-on experience building and maintaining web applications.
+              <p className="experience-section-subtitle">
+                Hands-on experience building and maintaining modern web applications.
               </p>
-            </div>
+            </header>
 
             <div className="experience-grid">
-              <div
-                className="experience-journey-panel"
-                style={{
-                  padding: "20px 18px 16px",
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "12px",
-                    marginBottom: "18px",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "34px",
-                      height: "34px",
-                      borderRadius: "10px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background:
-                        "linear-gradient(135deg, rgba(59,130,246,0.2), rgba(14,116,144,0.2))",
-                      border: "1px solid rgba(125, 211, 252, 0.5)",
-                      color: "#7dd3fc",
-                    }}
-                  >
-                    <i
-                      className="fa-solid fa-briefcase"
-                      style={{ fontSize: 14 }}
-                    />
+              <aside className="experience-highlight-panel" aria-label="Career highlights">
+                <h4 className="experience-highlight-heading">Career Highlights</h4>
+                <div className="experience-highlight-list">
+                  <div className="experience-highlight-item">
+                    <strong className="experience-highlight-value">1+ Year</strong>
+                    <span className="experience-highlight-label">Professional Experience</span>
                   </div>
-                  <h4
-                    style={{
-                      fontSize: "22px",
-                      fontWeight: "800",
-                      color: "white",
-                      margin: 0,
-                      letterSpacing: "-0.04em",
-                    }}
-                  >
-                    My Growth Journey
-                  </h4>
+                  <div className="experience-highlight-item">
+                    <strong className="experience-highlight-value">Full-Stack</strong>
+                    <span className="experience-highlight-label">Primary Focus</span>
+                  </div>
+                  <div className="experience-highlight-item">
+                    <strong className="experience-highlight-value">6+ Technologies</strong>
+                    <span className="experience-highlight-label">Core Tech Stack</span>
+                  </div>
                 </div>
-
                 <div
-                  className="experience-journey-list"
+                  className="experience-highlight-tech-box"
+                  aria-label="Core technologies"
                 >
-                  {[
-                    {
-                      icon: "fa-file-lines",
-                      title: "Software Engineer Intern · ThinkNext",
-                      sub: "Started my career in web development.",
-                    },
-                    {
-                      icon: "fa-rocket",
-                      title: "Real Projects",
-                      sub: "Built features for live applications.",
-                    },
-                    {
-                      icon: "fa-chart-column",
-                      title: "Continuous Learning",
-                      sub: "Expanded my skills in modern web technologies.",
-                    },
-                    {
-                      icon: "fa-people-group",
-                      title: "Team Collaboration",
-                      sub: "Worked with teams to deliver features.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="experience-journey-item"
-                    >
-                      <div className="experience-journey-item-icon">
-                        <i
-                          className={`fa-solid ${item.icon}`}
-                          style={{ fontSize: 16 }}
-                        />
-                      </div>
-
-                      <div className="experience-journey-item-copy">
-                        <div className="experience-journey-item-title">
-                          {item.title}
-                        </div>
-                        {item.sub ? (
-                          <div className="experience-journey-item-sub">
-                            {item.sub}
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
-                  ))}
+                  {["PHP", "Laravel", "MySQL", "JavaScript", "REST API", "Git"].map(
+                    (skill) => (
+                      <span key={skill}>{skill}</span>
+                    ),
+                  )}
                 </div>
-
-                <div
-                  style={{
-                    marginTop: "20px",
-                    paddingTop: "14px",
-                    borderTop: "1px solid rgba(148,163,184,0.12)",
-                    fontSize: "15px",
-                    lineHeight: 1.5,
-                    color: "#cbd5e1",
-                    fontWeight: "500",
-                    fontStyle: "italic",
-                  }}
-                >
-                  <span style={{ fontSize: "22px", color: "#7dd3fc" }}>“</span>
-                  Learn by building, solving problems, and improving every day.
-                </div>
-              </div>
+                <p className="experience-highlight-quote">
+                  “Driven by building clean, scalable architectures and solving real-world challenges.”
+                </p>
+              </aside>
 
               <div className="experience-timeline-shell">
                 <div className="experience-timeline-line" />
 
-                {experience.map((exp, idx) => {
+                {experience.map((exp) => {
                   const isThinkNext = exp.company === "ThinkNext";
-                  const isBlue = isThinkNext;
 
                   return (
                     <div
                       key={exp.company}
                       className="experience-timeline-item"
-                      style={{
-                        marginBottom:
-                          idx === experience.length - 1 ? 0 : "18px",
-                      }}
                     >
                       <div
                         className="experience-timeline-dot"
-                        style={{ background: isBlue ? "#f87171" : "#34d399" }}
+                        style={{
+                          background: isThinkNext ? "#fb7185" : "#34d399",
+                          boxShadow: `0 0 0 3px ${isThinkNext ? "rgba(251, 113, 133, 0.12)" : "rgba(52, 211, 153, 0.12)"}`,
+                        }}
                         aria-hidden="true"
                       />
-                      <div className="experience-timeline-icon" aria-hidden="true">
-                        {exp.icon}
-                      </div>
-
-                      <div
-                        className="experience-timeline-card"
-                        style={{
-                          padding: "18px",
-                        }}
-                      >
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            gap: "12px",
-                            marginBottom: "12px",
-                            paddingBottom: "12px",
-                            borderBottom: "1px solid rgba(148,163,184,0.14)",
-                          }}
-                        >
-                          <div
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: "10px",
-                              minWidth: 0,
-                              flex: 1,
-                            }}
-                          >
+                      <div className="experience-timeline-card">
+                        <div className="experience-card-head">
+                          <div className="experience-card-main">
                             <div
+                              className="experience-company-mark"
                               style={{
-                                width: "42px",
-                                height: "42px",
-                                borderRadius: "12px",
-                                background: isBlue
-                                  ? "linear-gradient(135deg, #ffe4e6, #fecaca)"
-                                  : "linear-gradient(135deg, #dcfce7, #bbf7d0)",
-                                border: "1px solid rgba(148,163,184,0.12)",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                fontWeight: 800,
-                                color: isBlue ? "#b91c1c" : "#166534",
-                                fontSize: "16px",
+                                background: isThinkNext
+                                  ? "linear-gradient(135deg, #fb7185, #ef4444)"
+                                  : "linear-gradient(135deg, #34d399, #059669)",
                               }}
+                              aria-hidden="true"
                             >
                               {exp.logo}
                             </div>
-
-                            <div style={{ minWidth: 0, flex: 1 }}>
-                              <div
-                                className="experience-company"
-                                style={{
-                                  fontSize: "18px",
-                                  fontWeight: "800",
-                                  color: isBlue ? "#fca5a5" : "#6ee7b7",
-                                  lineHeight: 1.2,
-                                  letterSpacing: "0.01em",
-                                  overflowWrap: "anywhere",
-                                }}
-                              >
-                                {exp.company}
-                              </div>
-                              <div
-                                className="experience-role"
-                                style={{
-                                  fontSize: "14px",
-                                  color: "#cbd5e1",
-                                  marginTop: "2px",
-                                }}
-                              >
-                                {exp.title}
+                            <div className="experience-card-title-group">
+                              <div className="experience-company">{exp.company}</div>
+                              <div className="experience-role">{exp.title}</div>
+                              <div className="experience-period">
+                                {exp.period}
                               </div>
                             </div>
                           </div>
-
-                          <div
+                          <span
                             className="experience-status"
                             style={{
-                              display: "inline-flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              padding: "6px 10px",
-                              borderRadius: "8px",
-                              background: isBlue
-                                ? "rgba(248,113,113,0.12)"
-                                : "rgba(16,185,129,0.12)",
-                              border: `1px solid ${isBlue ? "rgba(248,113,113,0.28)" : "rgba(16,185,129,0.3)"}`,
-                              color: isBlue ? "#fecaca" : "#d1fae5",
-                              fontSize: "11px",
-                              fontWeight: "700",
-                              whiteSpace: "nowrap",
+                              color: isThinkNext ? "#fbbf77" : "#6ee7b7",
+                              background: isThinkNext
+                                ? "rgba(245, 158, 11, 0.1)"
+                                : "rgba(16, 185, 129, 0.1)",
+                              border: `1px solid ${isThinkNext ? "rgba(245, 158, 11, 0.2)" : "rgba(16, 185, 129, 0.2)"}`,
                             }}
                           >
                             {exp.status}
-                          </div>
+                          </span>
                         </div>
-
-                        <div
-                          className="experience-period"
-                          style={{
-                            display: "flex",
-                            justifyContent: "flex-start",
-                            alignItems: "center",
-                            gap: "8px",
-                            marginBottom: "12px",
-                            padding: "8px 10px",
-                            borderRadius: "9px",
-                            border: "1px solid rgba(96,165,250,0.16)",
-                            background: "rgba(96,165,250,0.07)",
-                            color: "#bfdbfe",
-                            fontSize: "12px",
-                            fontWeight: "700",
-                          }}
-                        >
-                          <i className="fa-regular fa-calendar" aria-hidden="true" />
-                          <span>{exp.period.replace("January", "Jan").replace("December", "Dec").replace("September", "Sep").replace(" · ", " • ")}</span>
-                        </div>
-
-                        <p
-                          className="experience-description"
-                          style={{
-                            margin: "0 0 14px",
-                            padding: 0,
-                            color: "#dbeafe",
-                            fontSize: "14px",
-                            lineHeight: 1.6,
-                          }}
-                        >
-                          {exp.description}
-                        </p>
-
+                        <p className="experience-description">{exp.description}</p>
+                        <ul className="experience-detail-list">
+                          {exp.details.map((detail) => (
+                            <li key={detail}>{detail}</li>
+                          ))}
+                        </ul>
                         <div className="experience-card-skills">
-                          <div
-                            style={{
-                              fontSize: "12px",
-                              color: "#e2e8f0",
-                              fontWeight: "700",
-                              marginBottom: "8px",
-                              textTransform: "uppercase",
-                              letterSpacing: "0.05em",
-                            }}
-                          >
-                            Technologies
-                          </div>
-
-                          <div
-                            style={{
-                              display: "flex",
-                              flexWrap: "wrap",
-                              gap: "6px",
-                            }}
-                          >
-                            {exp.skills.map((skill) => (
-                              <span
-                                className="experience-skill"
-                                key={skill}
-                                style={{
-                                  display: "inline-flex",
-                                  alignItems: "center",
-                                  padding: "5px 9px",
-                                  borderRadius: "8px",
-                                  background: "rgba(148,163,184,0.08)",
-                                  border: "1px solid rgba(148,163,184,0.12)",
-                                  color: "#dbeafe",
-                                  fontSize: "11px",
-                                  fontWeight: "600",
-                                }}
-                              >
-                                {skill}
-                              </span>
-                            ))}
-                          </div>
+                          {exp.skills.map((skill) => (
+                            <span className="experience-skill" key={skill}>
+                              {skill}
+                            </span>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -4246,118 +4379,79 @@ export default function PortfolioPage() {
 
         <section id="education" className="education-section">
           <div className="education-shell">
-            <div className="education-header">
-              <div className="education-badge">
+            <header className="experience-section-intro">
+              <div className="experience-section-badge">
                 <i
                   className="fa-solid fa-graduation-cap"
-                  style={{ color: "#7dd3fc" }}
                 />
                 <span>Education</span>
               </div>
 
-              <h3 className="education-title portfolio-section-title">
+              <h3 className="portfolio-section-title experience-heading">
                 My <span>Education</span> Journey
               </h3>
 
-              <p className="education-subtitle">
+              <p className="experience-section-subtitle">
                 Computer science studies built my software development foundation.
               </p>
-            </div>
+            </header>
 
-            <div className="education-layout">
-              <div className="education-left-panel">
-                <div className="education-overview-card">
-                  <div className="education-overview-header">
-                    <div className="education-overview-icon">
-                      <i className="fa-solid fa-book" />
-                    </div>
-                    <h4>Building a Strong Foundation</h4>
+            <div className="experience-grid">
+              <aside
+                className="experience-highlight-panel"
+                aria-label="Education highlights"
+              >
+                <h4 className="experience-highlight-heading">
+                  Building a Strong Foundation
+                </h4>
+                <div className="experience-highlight-list">
+                  <div className="experience-highlight-item">
+                    <span className="experience-highlight-label">
+                      From school fundamentals to B.Tech projects, each step
+                      strengthened my computer science skills.
+                    </span>
                   </div>
-
-                  <p className="education-overview-copy">
-                    From school fundamentals to B.Tech projects, each step strengthened my computer science skills.
-                  </p>
-
-                  <div className="education-grid-metrics">
-                    <div className="education-metric-box">
-                      <div
-                        className="education-metric-icon"
-                        style={{ background: "rgba(96,165,250,0.18)" }}
-                      >
-                        <i className="fa-solid fa-book-open" />
-                      </div>
-                      <div>
-                        <div className="education-metric-value">3</div>
-                        <div className="education-metric-label">
-                          Academic Milestones
-                        </div>
-                        <div className="education-metric-sub">
-                          10th → Diploma → B.Tech
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="education-metric-box">
-                      <div
-                        className="education-metric-icon"
-                        style={{ background: "rgba(251,191,36,0.18)" }}
-                      >
-                        <i className="fa-solid fa-trophy" />
-                      </div>
-                      <div>
-                        <div className="education-metric-value">
-                          Computer Science
-                        </div>
-                        <div className="education-metric-sub">
-                          Technology and problem solving
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="education-metric-box">
-                      <div
-                        className="education-metric-icon"
-                        style={{ background: "rgba(16,185,129,0.18)" }}
-                      >
-                        <i className="fa-solid fa-chart-line" />
-                      </div>
-                      <div>
-                        <div className="education-metric-value">
-                          Practical Learning
-                        </div>
-                        <div className="education-metric-sub">
-                          Skills built through practice
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="education-metric-box">
-                      <div
-                        className="education-metric-icon"
-                        style={{ background: "rgba(168,85,247,0.18)" }}
-                      >
-                        <i className="fa-solid fa-users" />
-                      </div>
-                      <div>
-                        <div className="education-metric-value">
-                          Career Preparation
-                        </div>
-                        <div className="education-metric-sub">
-                          Preparing for software development
-                        </div>
-                      </div>
-                    </div>
+                  <div className="experience-highlight-item">
+                    <strong className="experience-highlight-value">3</strong>
+                    <span className="experience-highlight-label">
+                      Academic Milestones
+                    </span>
+                    <span className="experience-highlight-label">
+                      10th → Diploma → B.Tech
+                    </span>
+                  </div>
+                  <div className="experience-highlight-item">
+                    <strong className="experience-highlight-value">
+                      Computer Science
+                    </strong>
+                    <span className="experience-highlight-label">
+                      Technology and problem solving
+                    </span>
+                  </div>
+                  <div className="experience-highlight-item">
+                    <strong className="experience-highlight-value">
+                      Practical Learning
+                    </strong>
+                    <span className="experience-highlight-label">
+                      Skills built through practice
+                    </span>
+                  </div>
+                  <div className="experience-highlight-item">
+                    <strong className="experience-highlight-value">
+                      Career Preparation
+                    </strong>
+                    <span className="experience-highlight-label">
+                      Preparing for software development
+                    </span>
                   </div>
                 </div>
+                <p className="experience-highlight-quote">
+                  “Learning that helps me build real-world solutions.”
+                </p>
+              </aside>
 
-                <div className="education-quote-card">
-                  <span style={{ fontSize: "26px", color: "#7dd3fc" }}>“</span>
-                  Learning that helps me build real-world solutions.
-                </div>
-              </div>
-
-              <div className="education-timeline">
-                <div className="education-timeline-line" />
+              <div className="experience-timeline-shell">
+                <div className="experience-timeline-line" />
 
                 {[
                   {
@@ -4368,6 +4462,10 @@ export default function PortfolioPage() {
                     logo: bsebLogo,
                     description:
                       "Built foundations in core subjects and analytical thinking.",
+                    details: [
+                      "Strengthened understanding of core academic subjects.",
+                      "Developed analytical thinking through general education.",
+                    ],
                     color: "#60a5fa",
                     tagColor: "rgba(96,165,250,0.12)",
                     tagBorder: "rgba(96,165,250,0.25)",
@@ -4386,10 +4484,14 @@ export default function PortfolioPage() {
                     year: "2019 - 2022",
                     duration: "3 Years",
                     title: "Diploma in Computer Science Engineering",
-                    subtitle: "Sri Sukhmani Polytechnic",
+                    subtitle: "Sri Sukhmani Polytechnic College, Dera-Bassi",
                     logo: sriSukhmaniLogo,
                     description:
                       "Learned programming, web development, and databases.",
+                    details: [
+                      "Studied programming concepts and web development.",
+                      "Built database knowledge through computer science coursework.",
+                    ],
                     color: "#34d399",
                     tagColor: "rgba(16,185,129,0.12)",
                     tagBorder: "rgba(16,185,129,0.28)",
@@ -4412,6 +4514,10 @@ export default function PortfolioPage() {
                     logo: cgcLandranLogo,
                     description:
                       "Built software skills through coursework and practical projects.",
+                    details: [
+                      "Applied software concepts through practical projects.",
+                      "Expanded knowledge of advanced programming and modern technologies.",
+                    ],
                     color: "#a78bfa",
                     tagColor: "rgba(168,85,247,0.12)",
                     tagBorder: "rgba(168,85,247,0.28)",
@@ -4427,44 +4533,20 @@ export default function PortfolioPage() {
                     label: "B.Tech",
                   },
                 ].map((item) => (
-                  <div key={item.title} className="education-timeline-item">
+                  <div key={item.title} className="experience-timeline-item">
                     <div
+                      className="experience-timeline-dot"
                       style={{
-                        position: "relative",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        minHeight: "100px",
-                        textAlign: "center",
-                        paddingLeft: "6px",
+                        background: item.color,
+                        boxShadow: `0 0 0 3px ${item.tagColor}`,
                       }}
-                    >
-                      <div
-                        className="education-timeline-dot"
-                        style={{
-                          background: item.color,
-                          boxShadow: `0 0 0 6px ${item.tagColor}`,
-                        }}
-                      />
-                      <div
-                        className="education-timeline-date"
-                        style={{
-                          background: item.tagColor,
-                          borderColor: item.tagBorder,
-                          color: item.tagText,
-                          boxShadow: `0 10px 24px ${item.tagColor}, inset 0 0 0 1px rgba(255,255,255,0.04)`,
-                        }}
-                      >
-                        <span>{item.year.replace(/\s*-\s*/, "–")}</span>
-                      </div>
-                    </div>
-
-                    <div className="education-card">
-                      <div className="education-card-top">
-                        <div className="education-card-head">
+                      aria-hidden="true"
+                    />
+                    <article className="experience-timeline-card education-timeline-card">
+                      <div className="experience-card-head">
+                        <div className="experience-card-main">
                           <div
-                            className="education-card-icon"
+                            className="experience-company-mark education-company-mark"
                             style={{
                               background: item.logo ? "#f8fafc" : item.iconBg,
                               color: item.iconText,
@@ -4476,27 +4558,21 @@ export default function PortfolioPage() {
                               item.icon
                             )}
                           </div>
-
-                          <div style={{ minWidth: 0, flex: 1 }}>
-                            <div className="education-card-title">
-                              {item.title}
-                            </div>
+                          <div className="experience-card-title-group">
                             <div
-                              className="education-card-subtitle"
-                              style={{
-                                color: item.color,
-                                fontWeight: 700,
-                                letterSpacing: "0.01em",
-                              }}
+                              className="experience-company"
+                              style={{ color: item.color }}
                             >
                               {item.subtitle}
                             </div>
+                            <div className="experience-role">{item.title}</div>
+                            <div className="experience-period education-card-period">
+                              {item.year} · {item.duration}
+                            </div>
                           </div>
-
                         </div>
-
-                        <div
-                          className="education-card-badge"
+                        <span
+                          className="experience-status"
                           style={{
                             background: item.tagColor,
                             border: `1px solid ${item.tagBorder}`,
@@ -4504,24 +4580,32 @@ export default function PortfolioPage() {
                           }}
                         >
                           {item.label}
+                        </span>
+                      </div>
+
+                      <p className="experience-description">{item.description}</p>
+                      <ul className="experience-detail-list">
+                        {item.details.map((detail) => (
+                          <li key={detail}>{detail}</li>
+                        ))}
+                      </ul>
+
+                      <div className="education-card-focus-wrap">
+                        <div className="experience-highlight-heading">
+                          Key Focus
                         </div>
-                      </div>
-
-                      <div className="education-card-body">
-                        {item.description}
-                      </div>
-
-                      <div>
-                        <div className="education-card-focus">Key Focus</div>
-                        <div className="education-tag-wrap">
+                        <div className="experience-card-skills">
                           {item.focus.map((focusItem) => (
-                            <span key={focusItem} className="education-tag">
+                            <span
+                              key={focusItem}
+                              className="experience-skill"
+                            >
                               {focusItem}
                             </span>
                           ))}
                         </div>
                       </div>
-                    </div>
+                    </article>
                   </div>
                 ))}
               </div>
