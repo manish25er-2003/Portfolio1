@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import profileImage from "./assets/update-image22.png";
-import bsebLogo from "./assets/education/bihar-school-examination-board.jpg";
-import sriSukhmaniLogo from "./assets/education/sri-sukhmani.png";
-import cgcLandranLogo from "./assets/education/cgc-landran.png";
-import gymProjectImage from "./assets/fz fintenss.png";
-import roomSpotProjectImage from "./assets/room-spot.png";
+const profileImage = "/images/update-image22.png";
+const bsebLogo = "/images/bihar-school-examination-board.jpg";
+const sriSukhmaniLogo = "/images/sri-sukhmani.png";
+const cgcLandranLogo = "/images/cgc-landran.png";
+const gymProjectImage = "/images/fz%20fintenss.png";
+const roomSpotProjectImage = "/images/room-spot.png";
 
 const portfolioNav = [
   { label: "Home", href: "#home" },
@@ -74,7 +74,7 @@ const projects = [
     description:
       "An AI-powered career guidance platform to manage skills, resumes, job applications, interview practice, and career progress.",
     technologies: ["Laravel", "PHP", "MySQL", "JavaScript", "AI"],
-    image: "/CareerPilot AI Project Showcase.png",
+    image: "/images/CareerPilot%20AI%20Project%20Showcase.png",
     liveUrl: "https://apps.manishpro.in",
     ctaLabel: "View Project",
   },
@@ -119,28 +119,28 @@ const careerPilotShowcaseScreens = [
     id: "mobile-dashboard",
     label: "Dashboard",
     kind: "image",
-    src: "/iPhone-13-PRO-apps.manishpro.in%20(1).webp",
+    src: "/images/iPhone-13-PRO-apps.manishpro.in%20(1).webp",
     description: "CareerPilot AI mobile dashboard",
   },
   {
     id: "mobile-resumes",
     label: "Resumes",
     kind: "image",
-    src: "/iPhone-13-PRO-apps.manishpro.in%20(2).webp",
+    src: "/images/iPhone-13-PRO-apps.manishpro.in%20(2).webp",
     description: "CareerPilot AI mobile resumes page",
   },
   {
     id: "mobile-resume-details",
     label: "Resume Details",
     kind: "image",
-    src: "/iPhone-13-PRO-apps.manishpro.in%20(3).webp",
+    src: "/images/iPhone-13-PRO-apps.manishpro.in%20(2).webp",
     description: "CareerPilot AI mobile resume details",
   },
   {
     id: "mobile-resume-builder",
     label: "Resume Builder",
     kind: "image",
-    src: "/iPhone-13-PRO-apps.manishpro.in%20(4).webp",
+    src: "/images/iPhone-13-PRO-apps.manishpro.in%20(4).webp",
     description: "CareerPilot AI mobile resume builder",
   },
 ];
@@ -150,91 +150,91 @@ const careerPilotLaptopScreens = [
     id: "hero-dashboard",
     label: "Hero Dashboard",
     kind: "image",
-    src: "/Career%20Copilot%20Hero%20Dashboard.png",
+    src: "/images/Career%20Copilot%20Hero%20Dashboard.png",
     alt: "Career Copilot hero page with its dashboard preview",
   },
   {
     id: "dashboard-showcase",
     label: "Dashboard Showcase",
     kind: "image",
-    src: "/CareerPilot%20AI%20Dashboard%20Showcase.png",
+    src: "/images/CareerPilot%20AI%20Dashboard%20Showcase.png",
     alt: "CareerPilot AI dashboard showcase",
   },
   {
     id: "register",
     label: "Register",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(2).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(2).webp",
     alt: "CareerPilot AI registration page on a MacBook",
   },
   {
     id: "login",
     label: "Login",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(3).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(3).webp",
     alt: "CareerPilot AI login page on a MacBook",
   },
   {
     id: "dashboard",
     label: "Dashboard",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(5).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(5).webp",
     alt: "CareerPilot AI user dashboard on a MacBook",
   },
   {
     id: "profile",
     label: "Profile",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(6).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(6).webp",
     alt: "CareerPilot AI profile page on a MacBook",
   },
   {
     id: "skills",
     label: "Skills",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(7).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(7).webp",
     alt: "CareerPilot AI skills page on a MacBook",
   },
   {
     id: "resume",
     label: "Resume Upload",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(8).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(8).webp",
     alt: "CareerPilot AI resume upload page on a MacBook",
   },
   {
     id: "applications",
     label: "Job Applications",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(9).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(9).webp",
     alt: "CareerPilot AI job applications page on a MacBook",
   },
   {
     id: "progress",
     label: "Progress Reports",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(12).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(12).webp",
     alt: "CareerPilot AI progress reports page on a MacBook",
   },
   {
     id: "settings",
     label: "Settings",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(13).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(13).webp",
     alt: "CareerPilot AI settings page on a MacBook",
   },
   {
     id: "dashboard-overview",
     label: "Dashboard Overview",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(14).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(14).webp",
     alt: "CareerPilot AI dashboard overview on a MacBook",
   },
   {
     id: "resume-builder",
     label: "Resume Builder",
     kind: "image",
-    src: "/Macbook-Air-apps.manishpro.in%20(15).webp",
+    src: "/images/Macbook-Air-apps.manishpro.in%20(15).webp",
     alt: "CareerPilot AI resume builder on a MacBook",
   },
 ];
