@@ -116,39 +116,32 @@ const projects = [
 
 const careerPilotShowcaseScreens = [
   {
-    id: "home",
-    label: "Home",
+    id: "mobile-dashboard",
+    label: "Dashboard",
     kind: "image",
-    src: "/iPhone-14-PRO-apps.manishpro.in.webp",
-    description: "CareerPilot AI mobile Home page",
+    src: "/iPhone-13-PRO-apps.manishpro.in%20(1).webp",
+    description: "CareerPilot AI mobile dashboard",
   },
   {
-    id: "register",
-    label: "Register",
+    id: "mobile-resumes",
+    label: "Resumes",
     kind: "image",
-    src: "/iPhone-14-PRO-apps.manishpro.in%20(1).webp",
-    description: "CareerPilot AI mobile Register page",
+    src: "/iPhone-13-PRO-apps.manishpro.in%20(2).webp",
+    description: "CareerPilot AI mobile resumes page",
   },
   {
-    id: "login",
-    label: "Login",
+    id: "mobile-resume-details",
+    label: "Resume Details",
     kind: "image",
-    src: "/iPhone-14-PRO-apps.manishpro.in%20(2).webp",
-    description: "CareerPilot AI mobile Login page",
+    src: "/iPhone-13-PRO-apps.manishpro.in%20(3).webp",
+    description: "CareerPilot AI mobile resume details",
   },
   {
-    id: "dashboard",
-    label: "User Dashboard",
+    id: "mobile-resume-builder",
+    label: "Resume Builder",
     kind: "image",
-    src: "/iPhone-14-PRO-apps.manishpro.in%20(3).webp",
-    description: "CareerPilot AI mobile User Dashboard",
-  },
-  {
-    id: "resume",
-    label: "Resume Upload",
-    kind: "image",
-    src: "/iPhone-14-PRO-apps.manishpro.in%20(4).webp",
-    description: "CareerPilot AI mobile Resume Upload page",
+    src: "/iPhone-13-PRO-apps.manishpro.in%20(4).webp",
+    description: "CareerPilot AI mobile resume builder",
   },
 ];
 
@@ -229,6 +222,20 @@ const careerPilotLaptopScreens = [
     kind: "image",
     src: "/Macbook-Air-apps.manishpro.in%20(13).webp",
     alt: "CareerPilot AI settings page on a MacBook",
+  },
+  {
+    id: "dashboard-overview",
+    label: "Dashboard Overview",
+    kind: "image",
+    src: "/Macbook-Air-apps.manishpro.in%20(14).webp",
+    alt: "CareerPilot AI dashboard overview on a MacBook",
+  },
+  {
+    id: "resume-builder",
+    label: "Resume Builder",
+    kind: "image",
+    src: "/Macbook-Air-apps.manishpro.in%20(15).webp",
+    alt: "CareerPilot AI resume builder on a MacBook",
   },
 ];
 
@@ -4963,8 +4970,8 @@ export default function PortfolioPage() {
               </div>
 
               <p className="careerpilot-showcase-note">
-                Explore mobile screenshots of the Home, Register, Login,
-                Dashboard and Resume Upload pages.
+                Explore mobile screenshots of the Dashboard, Resumes,
+                Resume Details and Resume Builder pages.
               </p>
             </div>
 
