@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
 const profileImage = "/images/update-image22.png";
-const bsebLogo = "/images/bihar-school-examination-board.jpg";
-const sriSukhmaniLogo = "/images/sri-sukhmani.png";
-const cgcLandranLogo = "/images/cgc-landran.png";
 const gymProjectImage = "/images/fz%20fintenss.png";
 const roomSpotProjectImage = "/images/room-spot.png";
 
@@ -12,7 +9,7 @@ const portfolioNav = [
   { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },
   { label: "Skills", href: "#skills" },
-  { label: "Tools", href: "#ai-tools" },
+  { label: "AI Tools", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
@@ -267,21 +264,6 @@ const experience = [
     ],
     logo: "TN",
     skills: ["PHP", "Laravel", "MySQL", "JavaScript", "HTML & CSS"],
-  },
-];
-
-const education = [
-  {
-    title: "B.Tech in Computer Science Engineering",
-    institution: "Chandigarh Group of Colleges",
-    period: "2022 - 2025",
-    detail: "Graduate",
-  },
-  {
-    title: "Diploma in Computer Science Engineering",
-    institution: "Sri Sukhmani Polytechnic College, Dera-Bassi",
-    period: "2019 - 2022",
-    detail: "Completed",
   },
 ];
 
@@ -3157,7 +3139,6 @@ export default function PortfolioPage() {
           #experience .experience-section-intro,
           #education .experience-section-intro,
           #skills > div > div:first-child,
-          #ai-tools > div > div:first-child,
           #projects > div:nth-child(2) > div:first-child,
           #contact > div > div:first-child {
             margin-bottom: 24px !important;
@@ -3169,7 +3150,6 @@ export default function PortfolioPage() {
           .experience-grid,
           .experience-timeline-shell,
           #skills > div > div:nth-child(2),
-          #ai-tools > div > div:nth-child(2),
           .projects-grid,
           .contact-layout,
           .contact-form-fields {
@@ -3411,47 +3391,12 @@ export default function PortfolioPage() {
               style={{ display: "flex", flexDirection: "column", gap: "24px" }}
             >
               <div
-                className="glass-panel"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "8px 16px",
-                  borderRadius: "9999px",
-                  color: "#a5d6ff",
-                  fontSize: "14px",
-                  fontWeight: "500",
-                  width: "fit-content",
-                }}
-              >
-                <span
-                  style={{
-                    width: "8px",
-                    height: "8px",
-                    borderRadius: "50%",
-                    background: "#06b6d4",
-                  }}
-                />
-                <span>Available for new opportunities</span>
-              </div>
-
-              <div
                 style={{
                   display: "flex",
                   flexDirection: "column",
                   gap: "16px",
                 }}
               >
-                <h2 className="portfolio-greeting"
-                  style={{
-                    fontSize: "18px",
-                    fontWeight: "500",
-                    color: "#cbd5e1",
-                    margin: 0,
-                  }}
-                >
-                  Hey there, welcome!
-                </h2>
                 <h1 className="portfolio-page-heading"
                   style={{
                     fontSize: "clamp(2rem, 4.2vw, 3.1rem)",
@@ -3580,16 +3525,6 @@ export default function PortfolioPage() {
                 position: "relative",
               }}
             >
-              <div className="hero-graphic-backdrop" aria-hidden="true">
-                <div className="hero-graphic-grid" />
-                <div className="hero-graphic-orbit" />
-                <div className="hero-graphic-panel hero-graphic-panel-back" />
-                <div className="hero-graphic-panel hero-graphic-panel-front" />
-                <span className="hero-graphic-dot" style={{ top: "18%", right: "24%" }} />
-                <span className="hero-graphic-dot" style={{ top: "43%", right: "82%" }} />
-                <span className="hero-graphic-dot" style={{ top: "71%", right: "10%" }} />
-                <span className="hero-graphic-dot" style={{ top: "88%", right: "49%", opacity: .45 }} />
-              </div>
               <div
                 className="glass-card hero-profile-card"
                 style={{
@@ -3928,8 +3863,8 @@ export default function PortfolioPage() {
                   </div>
                 </div>
               </div>
-
               <div
+                className="about-glance-card"
                 style={{
                   position: "relative",
                   background: "rgba(11, 17, 30, 0.9)",
@@ -3940,6 +3875,7 @@ export default function PortfolioPage() {
                 }}
               >
                 <div
+                  className="about-glance-title"
                   style={{
                     fontSize: "22px",
                     fontWeight: "800",
@@ -3953,6 +3889,7 @@ export default function PortfolioPage() {
                 </div>
 
                 <div
+                  className="about-glance-role-row"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -3962,6 +3899,7 @@ export default function PortfolioPage() {
                   }}
                 >
                   <div
+                    className="about-glance-icon"
                     style={{
                       width: "54px",
                       height: "54px",
@@ -3974,7 +3912,7 @@ export default function PortfolioPage() {
                       fontSize: "24px",
                     }}
                   >
-                    💼
+                    <i className="fa-solid fa-briefcase" aria-hidden="true" />
                   </div>
                   <div>
                     <div
@@ -3999,12 +3937,14 @@ export default function PortfolioPage() {
                 </div>
 
                 <div
+                  className="about-glance-experience"
                   style={{
                     padding: "18px 0 12px",
                     borderBottom: "1px solid rgba(148,163,184,0.14)",
                   }}
                 >
                   <div
+                    className="about-glance-experience-heading"
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -4015,12 +3955,15 @@ export default function PortfolioPage() {
                       marginBottom: "12px",
                     }}
                   >
-                    <span style={{ fontSize: "20px" }}>🗓️</span>
+                    <span aria-hidden="true">
+                      <i className="fa-regular fa-calendar" />
+                    </span>
                     <span>Experience</span>
                   </div>
 
                   <div style={{ position: "relative", paddingLeft: "18px" }}>
                     <div
+                      className="about-glance-timeline-line"
                       style={{
                         position: "absolute",
                         left: "6px",
@@ -4033,6 +3976,7 @@ export default function PortfolioPage() {
 
                     <div style={{ position: "relative", marginBottom: "18px" }}>
                       <div
+                        className="about-glance-timeline-dot"
                         style={{
                           position: "absolute",
                           left: "-18px",
@@ -4075,6 +4019,7 @@ export default function PortfolioPage() {
 
                     <div style={{ position: "relative" }}>
                       <div
+                        className="about-glance-timeline-dot"
                         style={{
                           position: "absolute",
                           left: "-18px",
@@ -4118,6 +4063,7 @@ export default function PortfolioPage() {
                 </div>
 
                 <div
+                  className="about-glance-education"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -4126,6 +4072,7 @@ export default function PortfolioPage() {
                   }}
                 >
                   <div
+                    className="about-glance-icon"
                     style={{
                       width: "54px",
                       height: "54px",
@@ -4138,7 +4085,7 @@ export default function PortfolioPage() {
                       fontSize: "24px",
                     }}
                   >
-                    🎓
+                    <i className="fa-solid fa-graduation-cap" aria-hidden="true" />
                   </div>
                   <div>
                     <div
@@ -4292,9 +4239,10 @@ export default function PortfolioPage() {
                 />
                 <span>Experience</span>
               </div>
-              <h3 className="portfolio-section-title experience-heading">
-                My Work Experience
-              </h3>
+              <h2 className="portfolio-section-title experience-heading">
+                My Work <span>Experience</span>
+              </h2>
+              <div className="experience-heading-rule" aria-hidden="true" />
               <p className="experience-section-subtitle">
                 Hands-on experience building and maintaining modern web applications.
               </p>
@@ -4305,31 +4253,33 @@ export default function PortfolioPage() {
                 <h4 className="experience-highlight-heading">Career Highlights</h4>
                 <div className="experience-highlight-list">
                   <div className="experience-highlight-item">
-                    <strong className="experience-highlight-value">1+ Year</strong>
-                    <span className="experience-highlight-label">Professional Experience</span>
+                    <span className="experience-highlight-icon" aria-hidden="true">
+                      <i className="fa-regular fa-calendar" />
+                    </span>
+                    <span className="experience-highlight-copy">
+                      <strong className="experience-highlight-value">1+ Year</strong>
+                      <span className="experience-highlight-label">Professional Experience</span>
+                    </span>
                   </div>
                   <div className="experience-highlight-item">
-                    <strong className="experience-highlight-value">Full-Stack</strong>
-                    <span className="experience-highlight-label">Primary Focus</span>
+                    <span className="experience-highlight-icon" aria-hidden="true">
+                      <i className="fa-solid fa-layer-group" />
+                    </span>
+                    <span className="experience-highlight-copy">
+                      <strong className="experience-highlight-value">Full-Stack</strong>
+                      <span className="experience-highlight-label">Primary Focus</span>
+                    </span>
                   </div>
                   <div className="experience-highlight-item">
-                    <strong className="experience-highlight-value">6+ Technologies</strong>
-                    <span className="experience-highlight-label">Core Tech Stack</span>
+                    <span className="experience-highlight-icon" aria-hidden="true">
+                      <i className="fa-solid fa-code" />
+                    </span>
+                    <span className="experience-highlight-copy">
+                      <strong className="experience-highlight-value">6+ Technologies</strong>
+                      <span className="experience-highlight-label">Core Tech Stack</span>
+                    </span>
                   </div>
                 </div>
-                <div
-                  className="experience-highlight-tech-box"
-                  aria-label="Core technologies"
-                >
-                  {["PHP", "Laravel", "MySQL", "JavaScript", "REST API", "Git"].map(
-                    (skill) => (
-                      <span key={skill}>{skill}</span>
-                    ),
-                  )}
-                </div>
-                <p className="experience-highlight-quote">
-                  “Driven by building clean, scalable architectures and solving real-world challenges.”
-                </p>
               </aside>
 
               <div className="experience-timeline-shell">
@@ -4412,235 +4362,129 @@ export default function PortfolioPage() {
           <div className="education-shell">
             <header className="experience-section-intro">
               <div className="experience-section-badge">
-                <i
-                  className="fa-solid fa-graduation-cap"
-                />
+                <i className="fa-solid fa-graduation-cap" aria-hidden="true" />
                 <span>Education</span>
               </div>
 
-              <h3 className="portfolio-section-title experience-heading">
-                My <span>Education</span> Journey
-              </h3>
+              <h2 className="portfolio-section-title education-heading">
+                My <span>Education</span>
+              </h2>
 
-              <p className="experience-section-subtitle">
-                Computer science studies built my software development foundation.
+              <div className="education-heading-rule" aria-hidden="true" />
+
+              <p className="experience-section-subtitle education-section-subtitle">
+                My academic background built a strong foundation for my career.
               </p>
             </header>
 
-            <div className="experience-grid">
-              <aside
-                className="experience-highlight-panel"
-                aria-label="Education highlights"
-              >
-                <h4 className="experience-highlight-heading">
-                  Building a Strong Foundation
-                </h4>
-                <div className="experience-highlight-list">
-                  <div className="experience-highlight-item">
-                    <span className="experience-highlight-label">
-                      From school fundamentals to B.Tech projects, each step
-                      strengthened my computer science skills.
+            <article className="education-degree-card">
+              <div className="education-degree-top">
+                <div className="education-degree-icon" aria-hidden="true">
+                  <i className="fa-solid fa-graduation-cap" />
+                </div>
+
+                <div className="education-degree-divider" aria-hidden="true" />
+
+                <div className="education-degree-content">
+                  <span className="education-degree-badge">
+                    Undergraduate Degree
+                  </span>
+                  <h3>Bachelor of Technology (B.Tech)</h3>
+                  <div className="education-degree-meta">
+                    <span>
+                      <i className="fa-solid fa-building-columns" aria-hidden="true" />
+                      Chandigarh Group of Colleges, Landran
                     </span>
-                  </div>
-                  <div className="experience-highlight-item">
-                    <strong className="experience-highlight-value">3</strong>
-                    <span className="experience-highlight-label">
-                      Academic Milestones
-                    </span>
-                    <span className="experience-highlight-label">
-                      10th → Diploma → B.Tech
-                    </span>
-                  </div>
-                  <div className="experience-highlight-item">
-                    <strong className="experience-highlight-value">
-                      Computer Science
-                    </strong>
-                    <span className="experience-highlight-label">
-                      Technology and problem solving
-                    </span>
-                  </div>
-                  <div className="experience-highlight-item">
-                    <strong className="experience-highlight-value">
-                      Practical Learning
-                    </strong>
-                    <span className="experience-highlight-label">
-                      Skills built through practice
-                    </span>
-                  </div>
-                  <div className="experience-highlight-item">
-                    <strong className="experience-highlight-value">
-                      Career Preparation
-                    </strong>
-                    <span className="experience-highlight-label">
-                      Preparing for software development
+                    <span>
+                      <i className="fa-solid fa-book-open" aria-hidden="true" />
+                      Computer Science Engineering
                     </span>
                   </div>
                 </div>
-                <p className="experience-highlight-quote">
-                  “Learning that helps me build real-world solutions.”
-                </p>
-              </aside>
 
-              <div className="experience-timeline-shell">
-                <div className="experience-timeline-line" />
-
-                {[
-                  {
-                    year: "2018 - 2019",
-                    duration: "1 Year",
-                    title: "Matriculation (10th)",
-                    subtitle: "BSEB Board",
-                    logo: bsebLogo,
-                    description:
-                      "Built foundations in core subjects and analytical thinking.",
-                    details: [
-                      "Strengthened understanding of core academic subjects.",
-                      "Developed analytical thinking through general education.",
-                    ],
-                    color: "#60a5fa",
-                    tagColor: "rgba(96,165,250,0.12)",
-                    tagBorder: "rgba(96,165,250,0.25)",
-                    iconBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)",
-                    iconText: "#0f172a",
-                    tagText: "#dbeafe",
-                    focus: [
-                      "General Education",
-                      "Basic Computer Knowledge",
-                      "Analytical Thinking",
-                    ],
-                    icon: "☰",
-                    label: "10th",
-                  },
-                  {
-                    year: "2019 - 2022",
-                    duration: "3 Years",
-                    title: "Diploma in Computer Science Engineering",
-                    subtitle: "Sri Sukhmani Polytechnic College, Dera-Bassi",
-                    logo: sriSukhmaniLogo,
-                    description:
-                      "Learned programming, web development, and databases.",
-                    details: [
-                      "Studied programming concepts and web development.",
-                      "Built database knowledge through computer science coursework.",
-                    ],
-                    color: "#34d399",
-                    tagColor: "rgba(16,185,129,0.12)",
-                    tagBorder: "rgba(16,185,129,0.28)",
-                    iconBg: "linear-gradient(135deg, #d1fae5, #bbf7d0)",
-                    iconText: "#166534",
-                    tagText: "#d1fae5",
-                    focus: [
-                      "Programming Basics",
-                      "Web Development",
-                      "Database Fundamentals",
-                    ],
-                    icon: "⚙",
-                    label: "Diploma",
-                  },
-                  {
-                    year: "2022 - 2025",
-                    duration: "3 Years",
-                    title: "B.Tech in Computer Science Engineering",
-                    subtitle: "Chandigarh Group of Colleges, Landran",
-                    logo: cgcLandranLogo,
-                    description:
-                      "Built software skills through coursework and practical projects.",
-                    details: [
-                      "Applied software concepts through practical projects.",
-                      "Expanded knowledge of advanced programming and modern technologies.",
-                    ],
-                    color: "#a78bfa",
-                    tagColor: "rgba(168,85,247,0.12)",
-                    tagBorder: "rgba(168,85,247,0.28)",
-                    iconBg: "linear-gradient(135deg, #ede9fe, #ddd6fe)",
-                    iconText: "#4c1d95",
-                    tagText: "#e9d5ff",
-                    focus: [
-                      "Advanced Programming",
-                      "Software Development",
-                      "Modern Technologies",
-                    ],
-                    icon: "✦",
-                    label: "B.Tech",
-                  },
-                ].map((item) => (
-                  <div key={item.title} className="experience-timeline-item">
-                    <div
-                      className="experience-timeline-dot"
-                      style={{
-                        background: item.color,
-                        boxShadow: `0 0 0 3px ${item.tagColor}`,
-                      }}
-                      aria-hidden="true"
-                    />
-                    <article className="experience-timeline-card education-timeline-card">
-                      <div className="experience-card-head">
-                        <div className="experience-card-main">
-                          <div
-                            className="experience-company-mark education-company-mark"
-                            style={{
-                              background: item.logo ? "#f8fafc" : item.iconBg,
-                              color: item.iconText,
-                            }}
-                          >
-                            {item.logo ? (
-                              <img src={item.logo} alt={`${item.subtitle} logo`} />
-                            ) : (
-                              item.icon
-                            )}
-                          </div>
-                          <div className="experience-card-title-group">
-                            <div
-                              className="experience-company"
-                              style={{ color: item.color }}
-                            >
-                              {item.subtitle}
-                            </div>
-                            <div className="experience-role">{item.title}</div>
-                            <div className="experience-period education-card-period">
-                              {item.year} · {item.duration}
-                            </div>
-                          </div>
-                        </div>
-                        <span
-                          className="experience-status"
-                          style={{
-                            background: item.tagColor,
-                            border: `1px solid ${item.tagBorder}`,
-                            color: item.tagText,
-                          }}
-                        >
-                          {item.label}
-                        </span>
-                      </div>
-
-                      <p className="experience-description">{item.description}</p>
-                      <ul className="experience-detail-list">
-                        {item.details.map((detail) => (
-                          <li key={detail}>{detail}</li>
-                        ))}
-                      </ul>
-
-                      <div className="education-card-focus-wrap">
-                        <div className="experience-highlight-heading">
-                          Key Focus
-                        </div>
-                        <div className="experience-card-skills">
-                          {item.focus.map((focusItem) => (
-                            <span
-                              key={focusItem}
-                              className="experience-skill"
-                            >
-                              {focusItem}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                ))}
+                <div className="education-degree-seal" aria-hidden="true">
+                  <svg viewBox="0 0 160 140" focusable="false">
+                    <g className="education-degree-wreath">
+                      <path d="M55 126C24 109 17 59 44 17" />
+                      <g>
+                        <path d="M44 111c-14-1-24-8-29-20 13 1 23 7 29 20Z" />
+                        <path d="M34 96c-12-7-18-17-17-30 11 7 17 17 17 30Z" />
+                        <path d="M29 77c-12-4-20-13-22-25 13 4 20 12 22 25Z" />
+                        <path d="M32 57c-10-9-13-20-10-32 10 8 14 19 10 32Z" />
+                        <path d="M40 38c-6-11-5-22 2-33 7 11 7 22-2 33Z" />
+                        <path d="M48 22c-2-11 3-20 13-27 2 11-2 20-13 27Z" />
+                        <path d="M46 113c3-13 11-21 24-24-3 13-11 21-24 24Z" />
+                        <path d="M36 94c5-13 14-19 27-19-5 12-14 19-27 19Z" />
+                        <path d="M31 73c7-11 17-16 30-14-7 11-17 16-30 14Z" />
+                        <path d="M35 51c9-10 20-12 32-7-9 9-20 12-32 7Z" />
+                        <path d="M43 31c11-7 22-7 32 1-11 7-22 7-32-1Z" />
+                      </g>
+                      <g transform="translate(160 0) scale(-1 1)">
+                        <path d="M55 126C24 109 17 59 44 17" />
+                        <path d="M44 111c-14-1-24-8-29-20 13 1 23 7 29 20Z" />
+                        <path d="M34 96c-12-7-18-17-17-30 11 7 17 17 17 30Z" />
+                        <path d="M29 77c-12-4-20-13-22-25 13 4 20 12 22 25Z" />
+                        <path d="M32 57c-10-9-13-20-10-32 10 8 14 19 10 32Z" />
+                        <path d="M40 38c-6-11-5-22 2-33 7 11 7 22-2 33Z" />
+                        <path d="M48 22c-2-11 3-20 13-27 2 11-2 20-13 27Z" />
+                        <path d="M46 113c3-13 11-21 24-24-3 13-11 21-24 24Z" />
+                        <path d="M36 94c5-13 14-19 27-19-5 12-14 19-27 19Z" />
+                        <path d="M31 73c7-11 17-16 30-14-7 11-17 16-30 14Z" />
+                        <path d="M35 51c9-10 20-12 32-7-9 9-20 12-32 7Z" />
+                        <path d="M43 31c11-7 22-7 32 1-11 7-22 7-32-1Z" />
+                      </g>
+                    </g>
+                    <g className="education-degree-scroll" transform="rotate(-10 80 70)">
+                      <path d="M50 57h56a9 9 0 0 1 0 18H58a9 9 0 0 1-8-18Z" />
+                      <path d="M57 61h49v10H58a5 5 0 0 1-1-10Z" />
+                      <ellipse cx="53" cy="66" rx="8" ry="11" />
+                      <ellipse className="education-scroll-core" cx="53" cy="66" rx="3" ry="6" />
+                      <path className="education-scroll-band" d="M87 57h10v20H87z" />
+                      <path className="education-scroll-ribbon" d="M88 75h8l-1 16-6-5-7 5 3-16Z" />
+                    </g>
+                  </svg>
+                </div>
               </div>
-            </div>
+
+              <div className="education-facts" aria-label="Degree summary">
+                <div className="education-fact">
+                  <span className="education-fact-icon" aria-hidden="true">
+                    <i className="fa-solid fa-code" />
+                  </span>
+                  <span className="education-fact-copy">
+                    <span className="education-fact-label">Field</span>
+                    <strong>Computer Science Engineering</strong>
+                  </span>
+                </div>
+                <div className="education-fact">
+                  <span className="education-fact-icon" aria-hidden="true">
+                    <i className="fa-regular fa-calendar" />
+                  </span>
+                  <span className="education-fact-copy">
+                    <span className="education-fact-label">Duration</span>
+                    <strong>2022 – 2025</strong>
+                  </span>
+                </div>
+                <div className="education-fact">
+                  <span className="education-fact-icon" aria-hidden="true">
+                    <i className="fa-solid fa-award" />
+                  </span>
+                  <span className="education-fact-copy">
+                    <span className="education-fact-label">Degree</span>
+                    <strong>B.Tech</strong>
+                  </span>
+                </div>
+                <div className="education-fact">
+                  <span className="education-fact-icon" aria-hidden="true">
+                    <i className="fa-solid fa-graduation-cap" />
+                  </span>
+                  <span className="education-fact-copy">
+                    <span className="education-fact-label">Level</span>
+                    <strong>Undergraduate</strong>
+                  </span>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -4694,6 +4538,7 @@ export default function PortfolioPage() {
             </div>
 
             <div
+              className="skills-grid"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
@@ -4783,140 +4628,45 @@ export default function PortfolioPage() {
                       </span>
                     ))}
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="ai-tools"
-          style={{
-            paddingTop: "96px",
-            paddingBottom: "96px",
-            borderTop: "1px solid rgba(255, 255, 255, 0.05)",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: "1280px",
-              margin: "0 auto",
-              padding: "0 24px",
-            }}
-          >
-            <div style={{ textAlign: "center", marginBottom: "64px" }}>
-              <div
-                className="glass-panel"
-                style={{
-                  display: "inline-block",
-                  padding: "8px 16px",
-                  borderRadius: "9999px",
-                  marginBottom: "16px",
-                  fontSize: "12px",
-                  fontWeight: "700",
-                  letterSpacing: "0.05em",
-                  color: "#6366f1",
-                }}
-              >
-                MY AI TOOLS
-              </div>
-              <h3 className="portfolio-section-title"
-                style={{
-                  fontSize: "clamp(1.7rem, 3vw, 2.2rem)",
-                  fontWeight: "bold",
-                  color: "white",
-                  margin: "0 0 24px 0",
-                }}
-              >
-                Workflow and productivity stack
-              </h3>
-              <div
-                style={{
-                  width: "80px",
-                  height: "4px",
-                  background: "linear-gradient(to right, #6366f1, #06b6d4)",
-                  borderRadius: "9999px",
-                  margin: "0 auto",
-                }}
-              />
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                gap: "16px",
-              }}
-            >
-              {aiTools.map((tool) => (
-                <div
-                  key={tool.name}
-                  className="glass-card"
-                  style={{
-                    padding: "20px",
-                    borderRadius: "16px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "12px",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "48px",
-                      height: "48px",
-                      borderRadius: "12px",
-                      background:
-                        tool.color === "sky"
-                          ? "rgba(14, 165, 233, 0.1)"
-                          : tool.color === "slate"
-                            ? "rgba(100, 116, 139, 0.1)"
-                            : tool.color === "purple"
-                              ? "rgba(168, 85, 247, 0.1)"
-                              : tool.color === "emerald"
-                                ? "rgba(16, 185, 129, 0.1)"
-                                : tool.color === "indigo"
-                                  ? "rgba(99, 102, 241, 0.1)"
-                                  : tool.color === "orange"
-                                    ? "rgba(249, 115, 22, 0.1)"
-                                    : tool.color === "pink"
-                                      ? "rgba(236, 72, 153, 0.1)"
-                                      : "rgba(71, 85, 105, 0.1)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "20px",
-                      border: `1px solid ${
-                        tool.color === "sky"
-                          ? "rgba(14, 165, 233, 0.2)"
-                          : tool.color === "slate"
-                            ? "rgba(100, 116, 139, 0.2)"
-                            : tool.color === "purple"
-                              ? "rgba(168, 85, 247, 0.2)"
-                              : tool.color === "emerald"
-                                ? "rgba(16, 185, 129, 0.2)"
-                                : tool.color === "indigo"
-                                  ? "rgba(99, 102, 241, 0.2)"
-                                  : tool.color === "orange"
-                                    ? "rgba(249, 115, 22, 0.2)"
-                                    : tool.color === "pink"
-                                      ? "rgba(236, 72, 153, 0.2)"
-                                      : "rgba(71, 85, 105, 0.2)"
-                      }`,
-                    }}
-                  >
-                    {tool.icon}
+                  <div className="skill-group-progress">
+                    <div className="skill-group-progress-label">
+                      <span>Technologies represented</span>
+                      <span>{group.items.length}</span>
+                    </div>
+                    <div
+                      className="skill-group-progress-track"
+                      role="meter"
+                      aria-label={`${group.title} technologies represented`}
+                      aria-valuemin={0}
+                      aria-valuemax={5}
+                      aria-valuenow={group.items.length}
+                    >
+                      <span
+                        style={{
+                          width: `${Math.min((group.items.length / 5) * 100, 100)}%`,
+                        }}
+                      />
+                    </div>
                   </div>
-                  <span
-                    style={{
-                      fontSize: "14px",
-                      fontWeight: "600",
-                      color: "#cbd5e1",
-                    }}
-                  >
-                    {tool.name}
-                  </span>
                 </div>
               ))}
+              <article className="glass-card skill-ai-tools-card">
+                <div className="skill-ai-tools-icon" aria-hidden="true">
+                  <i className="fa-solid fa-wand-magic-sparkles" />
+                </div>
+                <div className="skill-ai-tools-heading">
+                  <h4>AI &amp; Productivity Tools</h4>
+                  <p>Tools I use to support my development workflow.</p>
+                </div>
+                <div className="skill-ai-tools-list" role="list">
+                  {aiTools.map((tool) => (
+                    <div className="skill-ai-tool" key={tool.name} role="listitem">
+                      <span aria-hidden="true">{tool.icon}</span>
+                      {tool.name}
+                    </div>
+                  ))}
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -5098,116 +4848,6 @@ export default function PortfolioPage() {
         </section>
 
         <section
-          className="careerpilot-laptop-section"
-          aria-labelledby="careerpilot-laptop-title"
-        >
-          <div className="careerpilot-laptop-shell">
-            <header className="careerpilot-laptop-heading">
-              <span className="careerpilot-showcase-badge">
-                AI-Powered Career Platform
-              </span>
-              <h2 id="careerpilot-laptop-title">CareerPilot AI</h2>
-              <p>
-                Explore CareerPilot AI pages with these MacBook screenshots.
-              </p>
-            </header>
-
-            <div className="careerpilot-laptop-frame">
-              <div className="careerpilot-laptop-display">
-                <div className="careerpilot-laptop-screen">
-                  {careerPilotLaptopScreens[careerPilotLaptopScreenIndex].kind ===
-                  "image" ? (
-                    <img
-                      key={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].id}
-                      src={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].src}
-                      alt={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].alt}
-                    />
-                  ) : (
-                    <iframe
-                      key={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].id}
-                      src={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].src}
-                      title={`CareerPilot AI ${careerPilotLaptopScreens[careerPilotLaptopScreenIndex].label} page`}
-                      loading="eager"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                    />
-                  )}
-                </div>
-              </div>
-              <div className="careerpilot-laptop-hinge" aria-hidden="true" />
-              <div className="careerpilot-laptop-base" aria-hidden="true" />
-            </div>
-
-            <div
-              className="careerpilot-laptop-controls"
-              aria-label="CareerPilot AI website slideshow controls"
-            >
-              <button
-                type="button"
-                className="careerpilot-laptop-control"
-                aria-label="Show previous CareerPilot page"
-                onClick={() =>
-                  setCareerPilotLaptopScreenIndex(
-                    (index) =>
-                      (index + careerPilotLaptopScreens.length - 1) %
-                      careerPilotLaptopScreens.length,
-                  )
-                }
-              >
-                <i className="fa-solid fa-arrow-left" aria-hidden="true" />
-              </button>
-              <span className="careerpilot-laptop-current" aria-live="polite">
-                {careerPilotLaptopScreens[careerPilotLaptopScreenIndex].label}
-                {" · "}
-                {careerPilotLaptopScreenIndex + 1} /{" "}
-                {careerPilotLaptopScreens.length}
-              </span>
-              <button
-                type="button"
-                className="careerpilot-laptop-control"
-                aria-label="Show next CareerPilot page"
-                onClick={() =>
-                  setCareerPilotLaptopScreenIndex(
-                    (index) => (index + 1) % careerPilotLaptopScreens.length,
-                  )
-                }
-              >
-                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="careerpilot-laptop-control"
-                aria-label={
-                  careerPilotLaptopSlideshowPaused
-                    ? "Resume CareerPilot laptop slideshow"
-                    : "Pause CareerPilot laptop slideshow"
-                }
-                aria-pressed={careerPilotLaptopSlideshowPaused}
-                onClick={() =>
-                  setCareerPilotLaptopSlideshowPaused((paused) => !paused)
-                }
-              >
-                <i
-                  className={`fa-solid ${careerPilotLaptopSlideshowPaused ? "fa-play" : "fa-pause"}`}
-                  aria-hidden="true"
-                />
-              </button>
-            </div>
-            <div className="careerpilot-laptop-indicators" aria-label="Choose a CareerPilot page">
-              {careerPilotLaptopScreens.map((screen, index) => (
-                <button
-                  type="button"
-                  key={screen.id}
-                  className={`careerpilot-laptop-indicator ${index === careerPilotLaptopScreenIndex ? "active" : ""}`}
-                  aria-label={`Show ${screen.label} page`}
-                  aria-pressed={index === careerPilotLaptopScreenIndex}
-                  onClick={() => setCareerPilotLaptopScreenIndex(index)}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
           id="projects"
           style={{
             paddingTop: "96px",
@@ -5233,6 +4873,7 @@ export default function PortfolioPage() {
           />
 
           <div
+            className="projects-section-content"
             style={{
               maxWidth: "1280px",
               margin: "0 auto",
@@ -5241,7 +4882,7 @@ export default function PortfolioPage() {
               zIndex: 10,
             }}
           >
-            <div style={{ textAlign: "center", marginBottom: "40px" }}>
+            <div className="projects-section-heading" style={{ textAlign: "center", marginBottom: "40px" }}>
               <h2
                 style={{
                   fontSize: "14px",
@@ -5262,7 +4903,7 @@ export default function PortfolioPage() {
                   margin: "0 0 18px 0",
                 }}
               >
-                Featured Projects
+                Latest Project
               </h3>
               <div
                 style={{
@@ -5283,7 +4924,7 @@ export default function PortfolioPage() {
                 gap: "32px",
               }}
             >
-              {projects.map((project) => (
+              {projects.slice(0, 1).map((project) => (
                 <div
                   key={project.title}
                   className="glass-card project-card"
@@ -5536,6 +5177,115 @@ export default function PortfolioPage() {
                   </div>
                 </div>
               ))}
+            </div>
+            <div className="careerpilot-laptop-section">
+              <div className="careerpilot-laptop-shell">
+                <header className="careerpilot-laptop-heading">
+                  <span className="careerpilot-showcase-badge">
+                    AI-Powered Career Platform
+                  </span>
+                  <h2 id="careerpilot-laptop-title">CareerPilot AI</h2>
+                  <p>
+                    Explore CareerPilot AI pages with these MacBook screenshots.
+                  </p>
+                </header>
+
+                <div className="careerpilot-laptop-frame">
+                  <div className="careerpilot-laptop-display">
+                    <div className="careerpilot-laptop-screen">
+                      {careerPilotLaptopScreens[careerPilotLaptopScreenIndex].kind ===
+                      "image" ? (
+                        <img
+                          key={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].id}
+                          src={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].src}
+                          alt={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].alt}
+                        />
+                      ) : (
+                        <iframe
+                          key={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].id}
+                          src={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].src}
+                          title={`CareerPilot AI ${careerPilotLaptopScreens[careerPilotLaptopScreenIndex].label} page`}
+                          loading="eager"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                        />
+                      )}
+                    </div>
+                  </div>
+                  <div className="careerpilot-laptop-hinge" aria-hidden="true" />
+                  <div className="careerpilot-laptop-base" aria-hidden="true" />
+                </div>
+
+                <div
+                  className="careerpilot-laptop-controls"
+                  aria-label="CareerPilot AI website slideshow controls"
+                >
+                  <button
+                    type="button"
+                    className="careerpilot-laptop-control"
+                    aria-label="Show previous CareerPilot page"
+                    onClick={() =>
+                      setCareerPilotLaptopScreenIndex(
+                        (index) =>
+                          (index + careerPilotLaptopScreens.length - 1) %
+                          careerPilotLaptopScreens.length,
+                      )
+                    }
+                  >
+                    <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+                  </button>
+                  <span className="careerpilot-laptop-current" aria-live="polite">
+                    {careerPilotLaptopScreens[careerPilotLaptopScreenIndex].label}
+                    {" · "}
+                    {careerPilotLaptopScreenIndex + 1} /{" "}
+                    {careerPilotLaptopScreens.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="careerpilot-laptop-control"
+                    aria-label="Show next CareerPilot page"
+                    onClick={() =>
+                      setCareerPilotLaptopScreenIndex(
+                        (index) => (index + 1) % careerPilotLaptopScreens.length,
+                      )
+                    }
+                  >
+                    <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="careerpilot-laptop-control"
+                    aria-label={
+                      careerPilotLaptopSlideshowPaused
+                        ? "Resume CareerPilot laptop slideshow"
+                        : "Pause CareerPilot laptop slideshow"
+                    }
+                    aria-pressed={careerPilotLaptopSlideshowPaused}
+                    onClick={() =>
+                      setCareerPilotLaptopSlideshowPaused((paused) => !paused)
+                    }
+                  >
+                    <i
+                      className={`fa-solid ${careerPilotLaptopSlideshowPaused ? "fa-play" : "fa-pause"}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+                <div
+                  className="careerpilot-laptop-indicators"
+                  aria-label="Choose a CareerPilot page"
+                >
+                  {careerPilotLaptopScreens.map((screen, index) => (
+                    <button
+                      type="button"
+                      key={screen.id}
+                      className={`careerpilot-laptop-indicator ${index === careerPilotLaptopScreenIndex ? "active" : ""}`}
+                      aria-label={`Show ${screen.label} page`}
+                      aria-pressed={index === careerPilotLaptopScreenIndex}
+                      onClick={() => setCareerPilotLaptopScreenIndex(index)}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
             <div className="projects-footer-jump-wrap">
               <a className="projects-footer-jump" href="#portfolio-footer">
@@ -5895,7 +5645,7 @@ export default function PortfolioPage() {
             <a href="#skills">PHP &amp; Laravel</a>
             <a href="#skills">React &amp; JavaScript</a>
             <a href="#skills">MySQL &amp; MongoDB</a>
-            <a href="#ai-tools">AI tools &amp; integrations</a>
+            <a href="#skills">AI tools &amp; integrations</a>
             <a href="#projects">Selected projects</a>
           </div>
 
