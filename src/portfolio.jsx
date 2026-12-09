@@ -700,23 +700,6 @@ export default function PortfolioPage() {
           border-top: 1px solid rgba(148, 163, 184, 0.18);
         }
 
-        .portfolio-mobile-menu-contact {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px 14px;
-        }
-
-        .portfolio-mobile-menu-contact a {
-          color: #cbd5e1;
-          font-size: 13px;
-          text-decoration: none;
-          overflow-wrap: anywhere;
-        }
-
-        .portfolio-mobile-menu-contact a:hover {
-          color: #7dd3fc;
-        }
-
         @media (prefers-reduced-motion: reduce) {
           .portfolio-mobile-menu-panel,
           .portfolio-mobile-menu-panel.is-open {
@@ -3352,14 +3335,6 @@ export default function PortfolioPage() {
               <i className="fa-solid fa-download" aria-hidden="true" />
               Download Resume
             </a>
-            <div className="portfolio-mobile-menu-contact" aria-label="Contact options">
-              <a href="mailto:manish25er@gmail.com" onClick={() => setMenuOpen(false)}>
-                <i className="fa-regular fa-envelope" aria-hidden="true" /> Email
-              </a>
-              <a href="tel:+917087338600" onClick={() => setMenuOpen(false)}>
-                <i className="fa-solid fa-phone" aria-hidden="true" /> Call
-              </a>
-            </div>
           </div>
         </div>
       </header>
