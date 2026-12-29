@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 const profileImage = "/images/update-image22.png";
 const gymProjectImage = "/images/fz%20fintenss.png";
 const roomSpotProjectImage = "/images/room-spot.png";
+const qrFoodOrderProjectImage = "/images/Scan,%20Order,%20Enjoy!.png";
 
 const portfolioNav = [
   { label: "Home", href: "#home" },
@@ -72,7 +73,17 @@ const projects = [
       "An AI-powered career guidance platform to manage skills, resumes, job applications, interview practice, and career progress.",
     technologies: ["Laravel", "PHP", "MySQL", "JavaScript", "AI"],
     image: "/images/CareerPilot%20AI%20Project%20Showcase.png",
-    liveUrl: "https://apps.manishpro.in",
+    liveUrl: "https://career.manishpro.in",
+    ctaLabel: "View Project",
+  },
+  {
+    title: "QR Food Ordering",
+    category: "Restaurant QR Ordering",
+    description:
+      "A digital restaurant menu that lets guests scan a QR code, browse menu items, and place an order from their phone.",
+    technologies: ["React.js", "Firebase"],
+    image: qrFoodOrderProjectImage,
+    liveUrl: "https://qrfoodorder.manishpro.in",
     ctaLabel: "View Project",
   },
   {
@@ -139,100 +150,6 @@ const careerPilotShowcaseScreens = [
     kind: "image",
     src: "/images/iPhone-13-PRO-apps.manishpro.in%20(4).webp",
     description: "CareerPilot AI mobile resume builder",
-  },
-];
-
-const careerPilotLaptopScreens = [
-  {
-    id: "hero-dashboard",
-    label: "Hero Dashboard",
-    kind: "image",
-    src: "/images/Career%20Copilot%20Hero%20Dashboard.png",
-    alt: "Career Copilot hero page with its dashboard preview",
-  },
-  {
-    id: "dashboard-showcase",
-    label: "Dashboard Showcase",
-    kind: "image",
-    src: "/images/CareerPilot%20AI%20Dashboard%20Showcase.png",
-    alt: "CareerPilot AI dashboard showcase",
-  },
-  {
-    id: "register",
-    label: "Register",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(2).webp",
-    alt: "CareerPilot AI registration page on a MacBook",
-  },
-  {
-    id: "login",
-    label: "Login",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(3).webp",
-    alt: "CareerPilot AI login page on a MacBook",
-  },
-  {
-    id: "dashboard",
-    label: "Dashboard",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(5).webp",
-    alt: "CareerPilot AI user dashboard on a MacBook",
-  },
-  {
-    id: "profile",
-    label: "Profile",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(6).webp",
-    alt: "CareerPilot AI profile page on a MacBook",
-  },
-  {
-    id: "skills",
-    label: "Skills",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(7).webp",
-    alt: "CareerPilot AI skills page on a MacBook",
-  },
-  {
-    id: "resume",
-    label: "Resume Upload",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(8).webp",
-    alt: "CareerPilot AI resume upload page on a MacBook",
-  },
-  {
-    id: "applications",
-    label: "Job Applications",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(9).webp",
-    alt: "CareerPilot AI job applications page on a MacBook",
-  },
-  {
-    id: "progress",
-    label: "Progress Reports",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(12).webp",
-    alt: "CareerPilot AI progress reports page on a MacBook",
-  },
-  {
-    id: "settings",
-    label: "Settings",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(13).webp",
-    alt: "CareerPilot AI settings page on a MacBook",
-  },
-  {
-    id: "dashboard-overview",
-    label: "Dashboard Overview",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(14).webp",
-    alt: "CareerPilot AI dashboard overview on a MacBook",
-  },
-  {
-    id: "resume-builder",
-    label: "Resume Builder",
-    kind: "image",
-    src: "/images/Macbook-Air-apps.manishpro.in%20(15).webp",
-    alt: "CareerPilot AI resume builder on a MacBook",
   },
 ];
 
@@ -317,10 +234,6 @@ export default function PortfolioPage() {
   const [careerPilotScreenIndex, setCareerPilotScreenIndex] = useState(1);
   const [careerPilotSlideshowPaused, setCareerPilotSlideshowPaused] =
     useState(false);
-  const [careerPilotLaptopScreenIndex, setCareerPilotLaptopScreenIndex] =
-    useState(0);
-  const [careerPilotLaptopSlideshowPaused, setCareerPilotLaptopSlideshowPaused] =
-    useState(false);
   const [formMessage, setFormMessage] = useState("");
   const [formMessageType, setFormMessageType] = useState("success");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -346,18 +259,6 @@ export default function PortfolioPage() {
 
     return () => window.clearInterval(intervalId);
   }, [careerPilotSlideshowPaused]);
-
-  useEffect(() => {
-    if (careerPilotLaptopSlideshowPaused) return undefined;
-
-    const intervalId = window.setInterval(() => {
-      setCareerPilotLaptopScreenIndex(
-        (index) => (index + 1) % careerPilotLaptopScreens.length,
-      );
-    }, 8000);
-
-    return () => window.clearInterval(intervalId);
-  }, [careerPilotLaptopSlideshowPaused]);
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -849,173 +750,6 @@ export default function PortfolioPage() {
           background: #05070d;
           object-fit: cover;
           object-position: center top;
-        }
-
-        .careerpilot-laptop-section {
-          overflow: hidden;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-          background:
-            radial-gradient(ellipse at 50% 35%, rgba(99, 102, 241, 0.12), transparent 48%),
-            linear-gradient(180deg, #0b0f19, #0d1321);
-        }
-
-        .careerpilot-laptop-shell {
-          max-width: 1360px;
-          margin: 0 auto;
-          padding: 48px 28px 54px;
-        }
-
-        .careerpilot-laptop-heading {
-          max-width: 820px;
-          margin: 0 auto 28px;
-          text-align: center;
-        }
-
-        .careerpilot-laptop-heading h2 {
-          margin: 12px 0 8px;
-          color: #f8fafc;
-          font-size: clamp(1.8rem, 3vw, 2.4rem);
-          letter-spacing: -0.05em;
-        }
-
-        .careerpilot-laptop-heading p {
-          margin: 0;
-          color: #cbd5e1;
-          font-size: 14px;
-        }
-
-        .careerpilot-laptop-frame {
-          width: 100%;
-          max-width: 1180px;
-          margin: 0 auto;
-          filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.4));
-        }
-
-        .careerpilot-laptop-display {
-          padding: 11px 11px 13px;
-          border: 1px solid rgba(203, 213, 225, 0.56);
-          border-radius: 20px 20px 10px 10px;
-          background: linear-gradient(145deg, #b8c2d0, #354052 14%, #111827 22%, #080b12 82%, #64748b);
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 16px 38px rgba(0, 0, 0, 0.42);
-        }
-
-        .careerpilot-laptop-screen {
-          position: relative;
-          overflow: hidden;
-          width: 100%;
-          aspect-ratio: 16 / 10;
-          border: 1px solid rgba(148, 163, 184, 0.18);
-          border-radius: 10px 10px 4px 4px;
-          background: #fff;
-        }
-
-        .careerpilot-laptop-screen iframe {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          border: 0;
-          background: #fff;
-          animation: careerpilot-laptop-screen-enter 0.42s ease both;
-        }
-
-        .careerpilot-laptop-screen img {
-          display: block;
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-          background: #fff;
-          animation: careerpilot-laptop-screen-enter 0.42s ease both;
-        }
-
-        .careerpilot-laptop-hinge {
-          width: 96%;
-          height: 5px;
-          margin: 0 auto;
-          border-radius: 0 0 4px 4px;
-          background: linear-gradient(180deg, #1f2937, #64748b 54%, #334155);
-        }
-
-        .careerpilot-laptop-base {
-          position: relative;
-          height: clamp(26px, 2.8vw, 36px);
-          margin: 0 -2.6%;
-          border: 1px solid rgba(203, 213, 225, 0.38);
-          border-top: 1px solid rgba(226, 232, 240, 0.7);
-          border-radius: 2px 2px 15px 15px;
-          background: linear-gradient(180deg, #aeb8c6 0%, #687486 15%, #d2d7df 29%, #768294 60%, #394456 88%, #252d3b 100%);
-          clip-path: polygon(0 0, 100% 0, 94% 76%, 89% 93%, 11% 93%, 6% 76%);
-        }
-
-        .careerpilot-laptop-base::after {
-          position: absolute;
-          top: 47%;
-          left: 50%;
-          width: 24%;
-          height: 40%;
-          border: 1px solid rgba(30, 41, 59, 0.22);
-          border-radius: 2px 2px 7px 7px;
-          background: rgba(71, 85, 105, 0.35);
-          content: "";
-          transform: translateX(-50%);
-        }
-
-        .careerpilot-laptop-controls,
-        .careerpilot-laptop-indicators {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .careerpilot-laptop-controls {
-          gap: 12px;
-          margin-top: 18px;
-        }
-
-        .careerpilot-laptop-control {
-          display: inline-flex;
-          width: 38px;
-          height: 38px;
-          align-items: center;
-          justify-content: center;
-          border: 1px solid rgba(148, 163, 184, 0.22);
-          border-radius: 50%;
-          background: rgba(15, 23, 42, 0.82);
-          color: #e2e8f0;
-          cursor: pointer;
-        }
-
-        .careerpilot-laptop-current {
-          min-width: 150px;
-          color: #cbd5e1;
-          font-size: 13px;
-          font-weight: 600;
-          text-align: center;
-        }
-
-        .careerpilot-laptop-indicators {
-          gap: 8px;
-          margin-top: 12px;
-        }
-
-        .careerpilot-laptop-indicator {
-          width: 8px;
-          height: 8px;
-          padding: 0;
-          border: 0;
-          border-radius: 999px;
-          background: rgba(148, 163, 184, 0.38);
-          cursor: pointer;
-        }
-
-        .careerpilot-laptop-indicator.active {
-          width: 24px;
-          background: linear-gradient(90deg, #6366f1, #06b6d4);
-        }
-
-        @keyframes careerpilot-laptop-screen-enter {
-          from { opacity: 0.55; }
-          to { opacity: 1; }
         }
 
         .careerpilot-showcase-layout {
@@ -2602,48 +2336,6 @@ export default function PortfolioPage() {
             padding: 72px 18px;
           }
 
-          .careerpilot-laptop-shell {
-            padding: 42px 12px 48px;
-          }
-
-          .careerpilot-laptop-display {
-            padding: 7px 7px 9px;
-            border-radius: 13px 13px 7px 7px;
-          }
-
-          .careerpilot-laptop-screen {
-            border-radius: 7px 7px 3px 3px;
-          }
-
-          .careerpilot-laptop-hinge {
-            height: 4px;
-          }
-
-          .careerpilot-laptop-base {
-            height: 14px;
-            margin: 0 -2%;
-          }
-
-          .careerpilot-laptop-base::after {
-            top: 2px;
-            height: 5px;
-          }
-
-          .careerpilot-laptop-controls {
-            gap: 8px;
-            margin-top: 14px;
-          }
-
-          .careerpilot-laptop-control {
-            width: 34px;
-            height: 34px;
-          }
-
-          .careerpilot-laptop-current {
-            min-width: 118px;
-            font-size: 12px;
-          }
-
           .careerpilot-video-showcase-shell {
             padding: 54px 16px 60px;
           }
@@ -3149,14 +2841,6 @@ export default function PortfolioPage() {
             padding-bottom: 0;
           }
 
-          .careerpilot-laptop-shell {
-            padding-top: 0;
-            padding-bottom: 0;
-          }
-
-          .careerpilot-laptop-heading {
-            margin-bottom: 24px;
-          }
         }
 
         #experience .experience-timeline-card .experience-company,
@@ -4682,7 +4366,7 @@ export default function PortfolioPage() {
               <div className="careerpilot-showcase-actions">
                 <a
                   className="careerpilot-showcase-live-link"
-                  href="https://apps.manishpro.in"
+                  href="https://career.manishpro.in"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -4899,7 +4583,7 @@ export default function PortfolioPage() {
                 gap: "32px",
               }}
             >
-              {projects.slice(0, 1).map((project) => (
+              {projects.slice(0, 2).map((project) => (
                 <div
                   key={project.title}
                   className="glass-card project-card"
@@ -5152,115 +4836,6 @@ export default function PortfolioPage() {
                   </div>
                 </div>
               ))}
-            </div>
-            <div className="careerpilot-laptop-section">
-              <div className="careerpilot-laptop-shell">
-                <header className="careerpilot-laptop-heading">
-                  <span className="careerpilot-showcase-badge">
-                    AI-Powered Career Platform
-                  </span>
-                  <h2 id="careerpilot-laptop-title">CareerPilot AI</h2>
-                  <p>
-                    Explore CareerPilot AI pages with these MacBook screenshots.
-                  </p>
-                </header>
-
-                <div className="careerpilot-laptop-frame">
-                  <div className="careerpilot-laptop-display">
-                    <div className="careerpilot-laptop-screen">
-                      {careerPilotLaptopScreens[careerPilotLaptopScreenIndex].kind ===
-                      "image" ? (
-                        <img
-                          key={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].id}
-                          src={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].src}
-                          alt={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].alt}
-                        />
-                      ) : (
-                        <iframe
-                          key={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].id}
-                          src={careerPilotLaptopScreens[careerPilotLaptopScreenIndex].src}
-                          title={`CareerPilot AI ${careerPilotLaptopScreens[careerPilotLaptopScreenIndex].label} page`}
-                          loading="eager"
-                          referrerPolicy="strict-origin-when-cross-origin"
-                        />
-                      )}
-                    </div>
-                  </div>
-                  <div className="careerpilot-laptop-hinge" aria-hidden="true" />
-                  <div className="careerpilot-laptop-base" aria-hidden="true" />
-                </div>
-
-                <div
-                  className="careerpilot-laptop-controls"
-                  aria-label="CareerPilot AI website slideshow controls"
-                >
-                  <button
-                    type="button"
-                    className="careerpilot-laptop-control"
-                    aria-label="Show previous CareerPilot page"
-                    onClick={() =>
-                      setCareerPilotLaptopScreenIndex(
-                        (index) =>
-                          (index + careerPilotLaptopScreens.length - 1) %
-                          careerPilotLaptopScreens.length,
-                      )
-                    }
-                  >
-                    <i className="fa-solid fa-arrow-left" aria-hidden="true" />
-                  </button>
-                  <span className="careerpilot-laptop-current" aria-live="polite">
-                    {careerPilotLaptopScreens[careerPilotLaptopScreenIndex].label}
-                    {" · "}
-                    {careerPilotLaptopScreenIndex + 1} /{" "}
-                    {careerPilotLaptopScreens.length}
-                  </span>
-                  <button
-                    type="button"
-                    className="careerpilot-laptop-control"
-                    aria-label="Show next CareerPilot page"
-                    onClick={() =>
-                      setCareerPilotLaptopScreenIndex(
-                        (index) => (index + 1) % careerPilotLaptopScreens.length,
-                      )
-                    }
-                  >
-                    <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    className="careerpilot-laptop-control"
-                    aria-label={
-                      careerPilotLaptopSlideshowPaused
-                        ? "Resume CareerPilot laptop slideshow"
-                        : "Pause CareerPilot laptop slideshow"
-                    }
-                    aria-pressed={careerPilotLaptopSlideshowPaused}
-                    onClick={() =>
-                      setCareerPilotLaptopSlideshowPaused((paused) => !paused)
-                    }
-                  >
-                    <i
-                      className={`fa-solid ${careerPilotLaptopSlideshowPaused ? "fa-play" : "fa-pause"}`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-                <div
-                  className="careerpilot-laptop-indicators"
-                  aria-label="Choose a CareerPilot page"
-                >
-                  {careerPilotLaptopScreens.map((screen, index) => (
-                    <button
-                      type="button"
-                      key={screen.id}
-                      className={`careerpilot-laptop-indicator ${index === careerPilotLaptopScreenIndex ? "active" : ""}`}
-                      aria-label={`Show ${screen.label} page`}
-                      aria-pressed={index === careerPilotLaptopScreenIndex}
-                      onClick={() => setCareerPilotLaptopScreenIndex(index)}
-                    />
-                  ))}
-                </div>
-              </div>
             </div>
             <div className="projects-footer-jump-wrap">
               <a className="projects-footer-jump" href="#portfolio-footer">

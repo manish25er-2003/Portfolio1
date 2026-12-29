@@ -1258,8 +1258,7 @@ main #about .about-highlight-card > div:last-child :is(div, span, p) {
   font-size: 18px;
 }
 
-#careerpilot-showcase,
-.careerpilot-laptop-section {
+#careerpilot-showcase {
   border-color: rgba(249, 250, 251, 0.08) !important;
   background:
     radial-gradient(ellipse at 10% 12%, rgba(239, 68, 68, 0.14), transparent 32%),
@@ -1268,9 +1267,7 @@ main #about .about-highlight-card > div:last-child :is(div, span, p) {
 
 .careerpilot-showcase-badge,
 .careerpilot-showcase-tech,
-.careerpilot-laptop-control,
 .careerpilot-showcase-control,
-.careerpilot-laptop-indicator,
 .careerpilot-showcase-indicator {
   border-color: rgba(239, 68, 68, 0.35) !important;
   background-color: rgba(185, 28, 28, 0.2) !important;
@@ -1279,11 +1276,8 @@ main #about .about-highlight-card > div:last-child :is(div, span, p) {
 
 .careerpilot-showcase-title,
 .careerpilot-showcase-description,
-.careerpilot-laptop-heading h2,
-.careerpilot-laptop-heading p,
 .careerpilot-showcase-note,
-.careerpilot-showcase-counter,
-.careerpilot-laptop-current {
+.careerpilot-showcase-counter {
   color: var(--palette-soft-white) !important;
 }
 
@@ -1293,8 +1287,7 @@ main #about .about-highlight-card > div:last-child :is(div, span, p) {
   color: var(--palette-soft-white) !important;
 }
 
-.careerpilot-device-screen,
-.careerpilot-laptop-frame {
+.careerpilot-device-screen {
   border-color: rgba(249, 250, 251, 0.22) !important;
 }
 
@@ -1315,7 +1308,7 @@ main #about .about-highlight-card > div:last-child :is(div, span, p) {
 }
 
 #projects .projects-grid {
-  grid-template-columns: minmax(0, 820px) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   justify-content: center;
 }
 
@@ -2725,8 +2718,7 @@ main #skills .skill-ai-tool > span {
   color: #b91c1c !important;
 }
 
-main .careerpilot-showcase-section,
-main .careerpilot-laptop-section {
+main .careerpilot-showcase-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -2736,8 +2728,7 @@ main .careerpilot-laptop-section {
     #f9fafb !important;
 }
 
-main .careerpilot-showcase-section::before,
-main .careerpilot-laptop-section::before {
+main .careerpilot-showcase-section::before {
   position: absolute;
   z-index: -1;
   top: 0;
@@ -2766,9 +2757,7 @@ main .careerpilot-showcase-copy {
 
 main .careerpilot-showcase-badge,
 main .careerpilot-showcase-tech,
-main .careerpilot-laptop-control,
 main .careerpilot-showcase-control,
-main .careerpilot-laptop-indicator,
 main .careerpilot-showcase-indicator {
   border-color: rgba(185, 28, 28, 0.16) !important;
   background: #fff1f2 !important;
@@ -2780,16 +2769,13 @@ main .careerpilot-showcase-badge::before {
   box-shadow: none !important;
 }
 
-main .careerpilot-showcase-title,
-main .careerpilot-laptop-heading h2 {
+main .careerpilot-showcase-title {
   color: #111827 !important;
 }
 
 main .careerpilot-showcase-description,
-main .careerpilot-laptop-heading p,
 main .careerpilot-showcase-note,
-main .careerpilot-showcase-counter,
-main .careerpilot-laptop-current {
+main .careerpilot-showcase-counter {
   color: #4b5563 !important;
 }
 
@@ -2822,40 +2808,6 @@ main .careerpilot-device-label {
   background: rgba(249, 250, 251, 0.96) !important;
   color: #111827 !important;
   backdrop-filter: none !important;
-}
-
-main .careerpilot-laptop-shell {
-  position: relative;
-  z-index: 1;
-}
-
-main .careerpilot-laptop-frame {
-  filter: drop-shadow(0 18px 26px rgba(17, 24, 39, 0.13)) !important;
-}
-
-main .careerpilot-laptop-display {
-  border-color: #d1d5db !important;
-  background: linear-gradient(145deg, #fff, #d1d5db 22%, #f9fafb 42%, #e5e7eb 84%, #fff) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(17, 24, 39, 0.12) !important;
-}
-
-main .careerpilot-laptop-hinge {
-  background: linear-gradient(180deg, #d1d5db, #f9fafb 54%, #d1d5db) !important;
-}
-
-main .careerpilot-laptop-base {
-  border-color: #d1d5db !important;
-  border-top-color: #fff !important;
-  background: linear-gradient(180deg, #f9fafb 0%, #d1d5db 30%, #f3f4f6 65%, #d1d5db 100%) !important;
-}
-
-main .careerpilot-laptop-base::after {
-  border-color: rgba(107, 114, 128, 0.25) !important;
-  background: rgba(156, 163, 175, 0.2) !important;
-}
-
-main .careerpilot-laptop-indicator.active {
-  background: linear-gradient(90deg, #b91c1c, #ef4444) !important;
 }
 
 main #projects {
@@ -3131,7 +3083,6 @@ main #contact .contact-layout > div:last-child > a > .glass-card > i:last-child 
 main #skills .glass-card,
 main .careerpilot-showcase-copy,
 main .careerpilot-showcase-section,
-main .careerpilot-laptop-section,
 main #projects .project-card,
 main .contact-form-card,
 main #contact .contact-layout > div:last-child > a > .glass-card {
@@ -3207,6 +3158,8 @@ main #contact .contact-layout > div:last-child > a > .glass-card {
 #portfolio-footer .portfolio-footer__bottom {
   border-color: rgba(17, 24, 39, 0.1) !important;
 }
+
+
 
 main #home {
   position: relative;
@@ -3323,40 +3276,17 @@ main #careerpilot-showcase {
     #f9fafb !important;
 }
 
-main #projects .careerpilot-laptop-section {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  border: 1px solid rgba(185, 28, 28, 0.12) !important;
-  border-radius: 28px;
-  box-shadow: 0 18px 42px rgba(17, 24, 39, 0.07), 0 4px 14px rgba(185, 28, 28, 0.04);
-}
-
 main #projects .projects-section-content {
-  display: grid !important;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
-  align-items: stretch;
-  gap: clamp(22px, 2.5vw, 36px);
+  display: block !important;
 }
 
 main #projects .projects-section-heading {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  margin-bottom: 0 !important;
-}
-
-main #projects .careerpilot-laptop-section {
-  grid-column: 1;
-  grid-row: 2;
-  min-width: 0;
+  margin-bottom: 40px !important;
 }
 
 main #projects .projects-grid {
-  grid-column: 2;
-  grid-row: 2;
-  grid-template-columns: minmax(0, 1fr) !important;
-  justify-content: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: clamp(18px, 2vw, 32px);
   min-width: 0;
   width: 100%;
 }
@@ -3370,39 +3300,12 @@ main #projects .project-card-image {
 }
 
 main #projects .projects-footer-jump-wrap {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  margin-top: 0;
+  margin-top: 32px;
 }
 
-main #projects .careerpilot-laptop-shell {
-  padding: clamp(24px, 4vw, 40px) clamp(14px, 3vw, 28px)
-    clamp(28px, 4vw, 44px);
-}
-
-@media (max-width: 1100px) {
-  main #projects .projects-section-content {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 28px;
-  }
-
-  main #projects .careerpilot-laptop-section {
-    grid-column: 1;
-    grid-row: 2;
-    width: min(100%, 820px);
-    margin-inline: auto;
-  }
-
+@media (max-width: 767px) {
   main #projects .projects-grid {
-    grid-column: 1;
-    grid-row: 3;
-    width: min(100%, 820px);
-    margin-inline: auto;
-  }
-
-  main #projects .projects-footer-jump-wrap {
-    grid-column: 1;
-    grid-row: 4;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 
@@ -3412,7 +3315,6 @@ main #projects .careerpilot-laptop-shell {
   main #skills::before,
   main #skills::after,
   main #careerpilot-showcase::before,
-  main .careerpilot-laptop-section::before,
   main #projects::before,
   main #projects::after,
   main #contact::before,
@@ -3569,8 +3471,7 @@ main #education .education-heading span {
   main #education .education-degree-card .education-degree-content h3,
   main #education .experience-timeline-card .experience-highlight-heading,
   main #skills .glass-card h4,
-  main #projects .project-card-title,
-  main #projects .careerpilot-laptop-heading h2 {
+  main #projects .project-card-title {
     font-size: 22px !important;
   }
 }
@@ -3596,4 +3497,45 @@ main #education .education-heading span {
   background: #fff1f2 !important;
   color: #111827 !important;
   box-shadow: inset 0 0 0 1px rgba(185, 28, 28, 0.12) !important;
+}
+
+main > section#about,
+main > section#experience,
+main > section#education.education-section,
+main > section#skills,
+main > section#projects,
+main > section#contact {
+  padding-block: 64px !important;
+}
+
+main > section#careerpilot-showcase {
+  padding-block: 0 !important;
+}
+
+main > section#careerpilot-showcase .careerpilot-showcase-layout {
+  padding-block: 64px !important;
+}
+
+main #projects .project-card-content {
+  padding-bottom: 20px !important;
+}
+
+@media (max-width: 767px) {
+  main > section#about,
+  main > section#experience,
+  main > section#education.education-section,
+  main > section#skills,
+  main > section#projects,
+  main > section#contact {
+    padding-block: 48px !important;
+  }
+
+  main > section#careerpilot-showcase .careerpilot-showcase-layout {
+    padding-block: 48px !important;
+  }
+
+  main > section:not(#home) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
 }
