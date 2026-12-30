@@ -131,13 +131,6 @@ const careerPilotShowcaseScreens = [
     description: "CareerPilot AI mobile dashboard",
   },
   {
-    id: "mobile-resume-analysis",
-    label: "AI Resume Analysis",
-    kind: "image",
-    src: "/images/iPhone-14-PRO-career.manishpro.in.webp",
-    description: "CareerPilot AI mobile resume analysis and upload screen",
-  },
-  {
     id: "mobile-progress-report",
     label: "Progress Report",
     kind: "image",
@@ -4476,9 +4469,8 @@ export default function PortfolioPage() {
               </div>
 
               <p className="careerpilot-showcase-note">
-                Explore mobile screenshots of the Dashboard, AI Resume
-                Analysis, Progress Report, Profile, Resumes, Resume Details
-                and Resume Builder pages.
+                Explore mobile screenshots of the Dashboard, Progress Report,
+                Profile, Resumes, Resume Details and Resume Builder pages.
               </p>
             </div>
 
