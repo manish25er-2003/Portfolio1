@@ -131,11 +131,11 @@ const careerPilotShowcaseScreens = [
     description: "CareerPilot AI mobile dashboard",
   },
   {
-    id: "mobile-career-overview",
-    label: "Career Overview",
+    id: "mobile-resume-analysis",
+    label: "AI Resume Analysis",
     kind: "image",
-    src: "/images/iPhone-14-PRO-career.manishpro.in%20(3).webp",
-    description: "CareerPilot AI mobile career overview dashboard",
+    src: "/images/iPhone-14-PRO-career.manishpro.in.webp",
+    description: "CareerPilot AI mobile resume analysis and upload screen",
   },
   {
     id: "mobile-progress-report",
@@ -999,7 +999,6 @@ export default function PortfolioPage() {
         }
 
         .careerpilot-device-left {
-          display: none;
           z-index: 1;
           top: 58px;
           left: calc(50% - 188px);
@@ -1009,7 +1008,6 @@ export default function PortfolioPage() {
         }
 
         .careerpilot-device-right {
-          display: none;
           z-index: 2;
           top: 58px;
           left: calc(50% + 10px);
@@ -4478,9 +4476,9 @@ export default function PortfolioPage() {
               </div>
 
               <p className="careerpilot-showcase-note">
-                Explore mobile screenshots of the Dashboard, Career Overview,
-                Progress Report, Profile, Resumes, Resume Details and Resume
-                Builder pages.
+                Explore mobile screenshots of the Dashboard, AI Resume
+                Analysis, Progress Report, Profile, Resumes, Resume Details
+                and Resume Builder pages.
               </p>
             </div>
 
