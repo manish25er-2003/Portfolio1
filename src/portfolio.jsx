@@ -131,6 +131,20 @@ const careerPilotShowcaseScreens = [
     description: "CareerPilot AI mobile dashboard",
   },
   {
+    id: "mobile-create-account",
+    label: "Create Account",
+    kind: "image",
+    src: "/images/iPhone-14-PRO-127.0.0.1.webp",
+    description: "CareerPilot AI mobile account creation screen",
+  },
+  {
+    id: "mobile-login",
+    label: "Login",
+    kind: "image",
+    src: "/images/iPhone-14-PRO-127.0.0.1%20(1).webp",
+    description: "CareerPilot AI mobile sign-in screen",
+  },
+  {
     id: "mobile-progress-report",
     label: "Progress Report",
     kind: "image",
@@ -4483,8 +4497,9 @@ export default function PortfolioPage() {
               </div>
 
               <p className="careerpilot-showcase-note">
-                Explore mobile screenshots of the Dashboard, Progress Report,
-                Profile, Resumes, Resume Details and Resume Builder pages.
+                Explore mobile screenshots of the Dashboard, Create Account,
+                Login, Progress Report, Profile, Resumes, Resume Details and
+                Resume Builder pages.
               </p>
             </div>
 
