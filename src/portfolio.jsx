@@ -146,6 +146,20 @@ const careerPilotShowcaseScreens = [
     description: "CareerPilot AI mobile profile and account settings",
   },
   {
+    id: "mobile-career-tools",
+    label: "Career Tools",
+    kind: "image",
+    src: "/images/iPhone-14-PRO-career.manishpro.in%20(4).webp",
+    description: "CareerPilot AI mobile career tools",
+  },
+  {
+    id: "mobile-career-overview",
+    label: "Career Overview",
+    kind: "image",
+    src: "/images/iPhone-14-PRO-career.manishpro.in%20(3).webp",
+    description: "CareerPilot AI mobile career overview",
+  },
+  {
     id: "mobile-resumes",
     label: "Resumes",
     kind: "image",
