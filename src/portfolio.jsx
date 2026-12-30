@@ -131,6 +131,28 @@ const careerPilotShowcaseScreens = [
     description: "CareerPilot AI mobile dashboard",
   },
   {
+    id: "mobile-career-overview",
+    label: "Career Overview",
+    kind: "image",
+    src: "/images/iPhone-14-PRO-career.manishpro.in%20(3).webp",
+    description: "CareerPilot AI mobile career overview dashboard",
+  },
+  {
+    id: "mobile-progress-report",
+    label: "Progress Report",
+    kind: "image",
+    src: "/images/iPhone-14-PRO-career.manishpro.in%20(1).webp",
+    description:
+      "CareerPilot AI mobile progress report and interview readiness",
+  },
+  {
+    id: "mobile-profile",
+    label: "Profile",
+    kind: "image",
+    src: "/images/iPhone-14-PRO-career.manishpro.in%20(2).webp",
+    description: "CareerPilot AI mobile profile and account settings",
+  },
+  {
     id: "mobile-resumes",
     label: "Resumes",
     kind: "image",
@@ -173,8 +195,7 @@ const experience = [
     company: "ThinkNext",
     period: "January 2025 – September 2025 · 9 months",
     status: "Intern",
-    description:
-      "Built web features with PHP, Laravel, MySQL, and JavaScript.",
+    description: "Built web features with PHP, Laravel, MySQL, and JavaScript.",
     details: [
       "Contributed to web application features using PHP and Laravel.",
       "Worked with MySQL and JavaScript across the development stack.",
@@ -222,8 +243,14 @@ function TypewriterText({ phrases, textStyle, cursorStyle }) {
 
   return (
     <span className="portfolio-typewriter-wrap">
-      <span className="portfolio-typewriter-text" style={textStyle}>{displayText}</span>
-      <span className="portfolio-typewriter-cursor" style={cursorStyle} aria-hidden="true" />
+      <span className="portfolio-typewriter-text" style={textStyle}>
+        {displayText}
+      </span>
+      <span
+        className="portfolio-typewriter-cursor"
+        style={cursorStyle}
+        aria-hidden="true"
+      />
     </span>
   );
 }
@@ -299,16 +326,21 @@ export default function PortfolioPage() {
       submission._url = window.location.href;
       submission._subject = `Portfolio message from ${submission.name || "a visitor"}`;
       submission._replyto = submission.email;
-      const response = await fetch("https://formsubmit.co/ajax/manish25er@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+      const response = await fetch(
+        "https://formsubmit.co/ajax/manish25er@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(submission),
         },
-        body: JSON.stringify(submission),
-      });
+      );
       const result = await response.json();
-      const activationRequired = /needs activation|activate form/i.test(result.message || "");
+      const activationRequired = /needs activation|activate form/i.test(
+        result.message || "",
+      );
 
       if (response.ok && activationRequired) {
         setFormMessageType("pending");
@@ -317,16 +349,24 @@ export default function PortfolioPage() {
         return;
       }
 
-      if (!response.ok || (result.success !== true && result.success !== "true")) {
+      if (
+        !response.ok ||
+        (result.success !== true && result.success !== "true")
+      ) {
         throw new Error(result.message || "The message could not be sent.");
       }
 
       setFormMessageType("success");
-      setFormMessage("Message received. If this is the first submission, confirm FormSubmit’s activation email to enable delivery.");
+      setFormMessage(
+        "Message received. If this is the first submission, confirm FormSubmit’s activation email to enable delivery.",
+      );
       form.reset();
     } catch (error) {
       setFormMessageType("error");
-      setFormMessage(error.message || "Could not send your message. Please email manish25er@gmail.com.");
+      setFormMessage(
+        error.message ||
+          "Could not send your message. Please email manish25er@gmail.com.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -959,6 +999,7 @@ export default function PortfolioPage() {
         }
 
         .careerpilot-device-left {
+          display: none;
           z-index: 1;
           top: 58px;
           left: calc(50% - 188px);
@@ -968,6 +1009,7 @@ export default function PortfolioPage() {
         }
 
         .careerpilot-device-right {
+          display: none;
           z-index: 2;
           top: 58px;
           left: calc(50% + 10px);
@@ -2929,7 +2971,10 @@ export default function PortfolioPage() {
             </span>
           </a>
 
-          <nav className="portfolio-desktop-nav" aria-label="Primary navigation">
+          <nav
+            className="portfolio-desktop-nav"
+            aria-label="Primary navigation"
+          >
             {portfolioNav.map((item) => (
               <a
                 key={item.label}
@@ -3056,7 +3101,8 @@ export default function PortfolioPage() {
                   gap: "16px",
                 }}
               >
-                <h1 className="portfolio-page-heading"
+                <h1
+                  className="portfolio-page-heading"
                   style={{
                     fontSize: "clamp(2rem, 4.2vw, 3.1rem)",
                     fontWeight: "800",
@@ -3069,7 +3115,8 @@ export default function PortfolioPage() {
                   <span>I'm </span>
                   <span
                     style={{
-                      background: "linear-gradient(100deg, #e0f2fe 0%, #67e8f9 48%, #60a5fa 100%)",
+                      background:
+                        "linear-gradient(100deg, #e0f2fe 0%, #67e8f9 48%, #60a5fa 100%)",
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",
                       color: "transparent",
@@ -3270,127 +3317,129 @@ export default function PortfolioPage() {
                 </div>
 
                 <div className="hero-profile-stats">
-                <div
-                  className="hero-profile-stat"
-                  style={{
-                    position: "absolute",
-                    top: "-20px",
-                    left: "-20px",
-                    zIndex: 20,
-                  }}
-                >
                   <div
-                    className="glass-panel hero-profile-stat-card"
+                    className="hero-profile-stat"
                     style={{
-                      padding: "16px",
-                      borderRadius: "16px",
-                      display: "flex",
-                      gap: "12px",
-                      alignItems: "center",
+                      position: "absolute",
+                      top: "-20px",
+                      left: "-20px",
+                      zIndex: 20,
                     }}
                   >
                     <div
+                      className="glass-panel hero-profile-stat-card"
                       style={{
-                        width: "48px",
-                        height: "48px",
-                        borderRadius: "12px",
-                        background: "linear-gradient(135deg, #6366f1, #06b6d4)",
+                        padding: "16px",
+                        borderRadius: "16px",
                         display: "flex",
+                        gap: "12px",
                         alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "24px",
                       }}
-                      className="hero-profile-stat-icon"
                     >
-                      <i
-                        className="fa-solid fa-briefcase"
-                        style={{ color: "white" }}
-                      />
-                    </div>
-                    <div>
-                      <p
+                      <div
                         style={{
-                          fontSize: "18px",
-                          fontWeight: "800",
-                          color: "white",
-                          margin: 0,
+                          width: "48px",
+                          height: "48px",
+                          borderRadius: "12px",
+                          background:
+                            "linear-gradient(135deg, #6366f1, #06b6d4)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: "24px",
                         }}
+                        className="hero-profile-stat-icon"
                       >
-                        1+ Year
-                      </p>
-                      <p
-                        style={{
-                          fontSize: "12px",
-                          color: "#cbd5e1",
-                          margin: "4px 0 0 0",
-                        }}
-                      >
-                        Experience
-                      </p>
+                        <i
+                          className="fa-solid fa-briefcase"
+                          style={{ color: "white" }}
+                        />
+                      </div>
+                      <div>
+                        <p
+                          style={{
+                            fontSize: "18px",
+                            fontWeight: "800",
+                            color: "white",
+                            margin: 0,
+                          }}
+                        >
+                          1+ Year
+                        </p>
+                        <p
+                          style={{
+                            fontSize: "12px",
+                            color: "#cbd5e1",
+                            margin: "4px 0 0 0",
+                          }}
+                        >
+                          Experience
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div
-                  className="hero-profile-stat"
-                  style={{
-                    position: "absolute",
-                    bottom: "-20px",
-                    right: "-20px",
-                    zIndex: 20,
-                  }}
-                >
                   <div
-                    className="glass-panel hero-profile-stat-card"
+                    className="hero-profile-stat"
                     style={{
-                      padding: "12px 16px",
-                      borderRadius: "16px",
-                      display: "flex",
-                      gap: "12px",
-                      alignItems: "center",
+                      position: "absolute",
+                      bottom: "-20px",
+                      right: "-20px",
+                      zIndex: 20,
                     }}
                   >
                     <div
+                      className="glass-panel hero-profile-stat-card"
                       style={{
-                        width: "40px",
-                        height: "40px",
-                        borderRadius: "10px",
-                        background: "linear-gradient(135deg, #10b981, #14b8a6)",
+                        padding: "12px 16px",
+                        borderRadius: "16px",
                         display: "flex",
+                        gap: "12px",
                         alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "18px",
                       }}
-                      className="hero-profile-stat-icon"
                     >
-                      <i
-                        className="fa-solid fa-circle-check"
-                        style={{ color: "white" }}
-                      />
-                    </div>
-                    <div>
-                      <p
+                      <div
                         style={{
-                          fontSize: "13px",
-                          fontWeight: "700",
-                          color: "white",
-                          margin: 0,
+                          width: "40px",
+                          height: "40px",
+                          borderRadius: "10px",
+                          background:
+                            "linear-gradient(135deg, #10b981, #14b8a6)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: "18px",
                         }}
+                        className="hero-profile-stat-icon"
                       >
-                        5+ Projects
-                      </p>
-                      <p
-                        style={{
-                          fontSize: "11px",
-                          color: "#cbd5e1",
-                          margin: "2px 0 0 0",
-                        }}
-                      >
-                        Completed
-                      </p>
+                        <i
+                          className="fa-solid fa-circle-check"
+                          style={{ color: "white" }}
+                        />
+                      </div>
+                      <div>
+                        <p
+                          style={{
+                            fontSize: "13px",
+                            fontWeight: "700",
+                            color: "white",
+                            margin: 0,
+                          }}
+                        >
+                          5+ Projects
+                        </p>
+                        <p
+                          style={{
+                            fontSize: "11px",
+                            color: "#cbd5e1",
+                            margin: "2px 0 0 0",
+                          }}
+                        >
+                          Completed
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
                 </div>
               </div>
             </div>
@@ -3434,7 +3483,8 @@ export default function PortfolioPage() {
                   <span>About</span>
                 </div>
 
-                <h3 className="portfolio-section-title"
+                <h3
+                  className="portfolio-section-title"
                   style={{
                     fontSize: "clamp(2.3rem, 4vw, 3.5rem)",
                     fontWeight: "800",
@@ -3744,7 +3794,10 @@ export default function PortfolioPage() {
                       fontSize: "24px",
                     }}
                   >
-                    <i className="fa-solid fa-graduation-cap" aria-hidden="true" />
+                    <i
+                      className="fa-solid fa-graduation-cap"
+                      aria-hidden="true"
+                    />
                   </div>
                   <div>
                     <div
@@ -3780,9 +3833,7 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            <div
-              className="about-highlight-cards"
-            >
+            <div className="about-highlight-cards">
               {[
                 {
                   value: "10+",
@@ -3892,10 +3943,7 @@ export default function PortfolioPage() {
           >
             <header className="experience-section-intro">
               <div className="experience-section-badge">
-                <i
-                  className="fa-solid fa-briefcase"
-                  aria-hidden="true"
-                />
+                <i className="fa-solid fa-briefcase" aria-hidden="true" />
                 <span>Experience</span>
               </div>
               <h2 className="portfolio-section-title experience-heading">
@@ -3903,39 +3951,66 @@ export default function PortfolioPage() {
               </h2>
               <div className="experience-heading-rule" aria-hidden="true" />
               <p className="experience-section-subtitle">
-                Hands-on experience building and maintaining modern web applications.
+                Hands-on experience building and maintaining modern web
+                applications.
               </p>
             </header>
 
             <div className="experience-grid">
-              <aside className="experience-highlight-panel" aria-label="Career highlights">
-                <h4 className="experience-highlight-heading">Career Highlights</h4>
+              <aside
+                className="experience-highlight-panel"
+                aria-label="Career highlights"
+              >
+                <h4 className="experience-highlight-heading">
+                  Career Highlights
+                </h4>
                 <div className="experience-highlight-list">
                   <div className="experience-highlight-item">
-                    <span className="experience-highlight-icon" aria-hidden="true">
+                    <span
+                      className="experience-highlight-icon"
+                      aria-hidden="true"
+                    >
                       <i className="fa-regular fa-calendar" />
                     </span>
                     <span className="experience-highlight-copy">
-                      <strong className="experience-highlight-value">1+ Year</strong>
-                      <span className="experience-highlight-label">Professional Experience</span>
+                      <strong className="experience-highlight-value">
+                        1+ Year
+                      </strong>
+                      <span className="experience-highlight-label">
+                        Professional Experience
+                      </span>
                     </span>
                   </div>
                   <div className="experience-highlight-item">
-                    <span className="experience-highlight-icon" aria-hidden="true">
+                    <span
+                      className="experience-highlight-icon"
+                      aria-hidden="true"
+                    >
                       <i className="fa-solid fa-layer-group" />
                     </span>
                     <span className="experience-highlight-copy">
-                      <strong className="experience-highlight-value">Full-Stack</strong>
-                      <span className="experience-highlight-label">Primary Focus</span>
+                      <strong className="experience-highlight-value">
+                        Full-Stack
+                      </strong>
+                      <span className="experience-highlight-label">
+                        Primary Focus
+                      </span>
                     </span>
                   </div>
                   <div className="experience-highlight-item">
-                    <span className="experience-highlight-icon" aria-hidden="true">
+                    <span
+                      className="experience-highlight-icon"
+                      aria-hidden="true"
+                    >
                       <i className="fa-solid fa-code" />
                     </span>
                     <span className="experience-highlight-copy">
-                      <strong className="experience-highlight-value">6+ Technologies</strong>
-                      <span className="experience-highlight-label">Core Tech Stack</span>
+                      <strong className="experience-highlight-value">
+                        6+ Technologies
+                      </strong>
+                      <span className="experience-highlight-label">
+                        Core Tech Stack
+                      </span>
                     </span>
                   </div>
                 </div>
@@ -3948,10 +4023,7 @@ export default function PortfolioPage() {
                   const isThinkNext = exp.company === "ThinkNext";
 
                   return (
-                    <div
-                      key={exp.company}
-                      className="experience-timeline-item"
-                    >
+                    <div key={exp.company} className="experience-timeline-item">
                       <div
                         className="experience-timeline-dot"
                         style={{
@@ -3975,7 +4047,9 @@ export default function PortfolioPage() {
                               {exp.logo}
                             </div>
                             <div className="experience-card-title-group">
-                              <div className="experience-company">{exp.company}</div>
+                              <div className="experience-company">
+                                {exp.company}
+                              </div>
                               <div className="experience-role">{exp.title}</div>
                               <div className="experience-period">
                                 {exp.period}
@@ -3995,7 +4069,9 @@ export default function PortfolioPage() {
                             {exp.status}
                           </span>
                         </div>
-                        <p className="experience-description">{exp.description}</p>
+                        <p className="experience-description">
+                          {exp.description}
+                        </p>
                         <ul className="experience-detail-list">
                           {exp.details.map((detail) => (
                             <li key={detail}>{detail}</li>
@@ -4051,7 +4127,10 @@ export default function PortfolioPage() {
                   <h3>Bachelor of Technology (B.Tech)</h3>
                   <div className="education-degree-meta">
                     <span>
-                      <i className="fa-solid fa-building-columns" aria-hidden="true" />
+                      <i
+                        className="fa-solid fa-building-columns"
+                        aria-hidden="true"
+                      />
                       Chandigarh Group of Colleges, Landran
                     </span>
                     <span>
@@ -4093,13 +4172,28 @@ export default function PortfolioPage() {
                         <path d="M43 31c11-7 22-7 32 1-11 7-22 7-32-1Z" />
                       </g>
                     </g>
-                    <g className="education-degree-scroll" transform="rotate(-10 80 70)">
+                    <g
+                      className="education-degree-scroll"
+                      transform="rotate(-10 80 70)"
+                    >
                       <path d="M50 57h56a9 9 0 0 1 0 18H58a9 9 0 0 1-8-18Z" />
                       <path d="M57 61h49v10H58a5 5 0 0 1-1-10Z" />
                       <ellipse cx="53" cy="66" rx="8" ry="11" />
-                      <ellipse className="education-scroll-core" cx="53" cy="66" rx="3" ry="6" />
-                      <path className="education-scroll-band" d="M87 57h10v20H87z" />
-                      <path className="education-scroll-ribbon" d="M88 75h8l-1 16-6-5-7 5 3-16Z" />
+                      <ellipse
+                        className="education-scroll-core"
+                        cx="53"
+                        cy="66"
+                        rx="3"
+                        ry="6"
+                      />
+                      <path
+                        className="education-scroll-band"
+                        d="M87 57h10v20H87z"
+                      />
+                      <path
+                        className="education-scroll-ribbon"
+                        d="M88 75h8l-1 16-6-5-7 5 3-16Z"
+                      />
                     </g>
                   </svg>
                 </div>
@@ -4175,7 +4269,8 @@ export default function PortfolioPage() {
               >
                 Expertise
               </h2>
-              <h3 className="portfolio-section-title"
+              <h3
+                className="portfolio-section-title"
                 style={{
                   fontSize: "clamp(1.7rem, 3vw, 2.2rem)",
                   fontWeight: "bold",
@@ -4319,7 +4414,11 @@ export default function PortfolioPage() {
                 </div>
                 <div className="skill-ai-tools-list" role="list">
                   {aiTools.map((tool) => (
-                    <div className="skill-ai-tool" key={tool.name} role="listitem">
+                    <div
+                      className="skill-ai-tool"
+                      key={tool.name}
+                      role="listitem"
+                    >
                       <span aria-hidden="true">{tool.icon}</span>
                       {tool.name}
                     </div>
@@ -4379,8 +4478,9 @@ export default function PortfolioPage() {
               </div>
 
               <p className="careerpilot-showcase-note">
-                Explore mobile screenshots of the Dashboard, Resumes,
-                Resume Details and Resume Builder pages.
+                Explore mobile screenshots of the Dashboard, Career Overview,
+                Progress Report, Profile, Resumes, Resume Details and Resume
+                Builder pages.
               </p>
             </div>
 
@@ -4437,9 +4537,7 @@ export default function PortfolioPage() {
                   onClick={() =>
                     setCareerPilotScreenIndex(
                       (index) =>
-                        (index +
-                          careerPilotShowcaseScreens.length -
-                          1) %
+                        (index + careerPilotShowcaseScreens.length - 1) %
                         careerPilotShowcaseScreens.length,
                     )
                   }
@@ -4541,7 +4639,10 @@ export default function PortfolioPage() {
               zIndex: 10,
             }}
           >
-            <div className="projects-section-heading" style={{ textAlign: "center", marginBottom: "40px" }}>
+            <div
+              className="projects-section-heading"
+              style={{ textAlign: "center", marginBottom: "40px" }}
+            >
               <h2
                 style={{
                   fontSize: "14px",
@@ -4554,7 +4655,8 @@ export default function PortfolioPage() {
               >
                 Portfolio
               </h2>
-              <h3 className="portfolio-section-title"
+              <h3
+                className="portfolio-section-title"
                 style={{
                   fontSize: "clamp(1.8rem, 3vw, 2.4rem)",
                   fontWeight: "bold",
@@ -4778,60 +4880,60 @@ export default function PortfolioPage() {
                       </a>
 
                       {project.githubUrl && (
-                      <a
-                        className="project-card-action"
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          flex: 1,
-                          minWidth: "110px",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          gap: "6px",
-                          padding: "10px 12px",
-                          borderRadius: "10px",
-                          background: "rgba(255, 255, 255, 0.04)",
-                          border: "1px solid rgba(255, 255, 255, 0.1)",
-                          color: "#e2e8f0",
-                          fontSize: "13px",
-                          fontWeight: "700",
-                          textDecoration: "none",
-                          transition: "all 0.2s ease",
-                        }}
-                        onMouseEnter={(e) => {
-                          e.target.style.background =
-                            "rgba(255, 255, 255, 0.08)";
-                          e.target.style.transform = "translateY(-1px)";
-                        }}
-                        onMouseLeave={(e) => {
-                          e.target.style.background =
-                            "rgba(255, 255, 255, 0.04)";
-                          e.target.style.transform = "translateY(0)";
-                        }}
-                      >
-                        <i className="fa-brands fa-github" />
-                        GitHub
-                      </a>
+                        <a
+                          className="project-card-action"
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            flex: 1,
+                            minWidth: "110px",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: "6px",
+                            padding: "10px 12px",
+                            borderRadius: "10px",
+                            background: "rgba(255, 255, 255, 0.04)",
+                            border: "1px solid rgba(255, 255, 255, 0.1)",
+                            color: "#e2e8f0",
+                            fontSize: "13px",
+                            fontWeight: "700",
+                            textDecoration: "none",
+                            transition: "all 0.2s ease",
+                          }}
+                          onMouseEnter={(e) => {
+                            e.target.style.background =
+                              "rgba(255, 255, 255, 0.08)";
+                            e.target.style.transform = "translateY(-1px)";
+                          }}
+                          onMouseLeave={(e) => {
+                            e.target.style.background =
+                              "rgba(255, 255, 255, 0.04)";
+                            e.target.style.transform = "translateY(0)";
+                          }}
+                        >
+                          <i className="fa-brands fa-github" />
+                          GitHub
+                        </a>
                       )}
                     </div>
 
                     {project.detailsUrl && (
-                    <a
-                      href={project.detailsUrl}
-                      style={{
-                        fontSize: "12px",
-                        fontWeight: "700",
-                        color: "#a5d6ff",
-                        textDecoration: "none",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "6px",
-                      }}
-                    >
-                      View details <i className="fa-solid fa-arrow-right" />
-                    </a>
+                      <a
+                        href={project.detailsUrl}
+                        style={{
+                          fontSize: "12px",
+                          fontWeight: "700",
+                          color: "#a5d6ff",
+                          textDecoration: "none",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px",
+                        }}
+                      >
+                        View details <i className="fa-solid fa-arrow-right" />
+                      </a>
                     )}
                   </div>
                 </div>
@@ -4876,7 +4978,8 @@ export default function PortfolioPage() {
               >
                 Get in Touch
               </h2>
-              <h3 className="portfolio-section-title"
+              <h3
+                className="portfolio-section-title"
                 style={{
                   fontSize: "clamp(2rem, 5vw, 2.5rem)",
                   fontWeight: "bold",
@@ -4897,9 +5000,7 @@ export default function PortfolioPage() {
               />
             </div>
 
-            <div
-              className="contact-layout"
-            >
+            <div className="contact-layout">
               <div className="contact-form-card">
                 <form
                   onSubmit={handleFormSubmit}
@@ -4914,82 +5015,94 @@ export default function PortfolioPage() {
                       style={{
                         padding: "16px",
                         borderRadius: "12px",
-                        background: formMessageType === "success" ? "rgba(16, 185, 129, 0.1)" : formMessageType === "pending" ? "rgba(56, 189, 248, 0.1)" : "rgba(248, 113, 113, 0.1)",
+                        background:
+                          formMessageType === "success"
+                            ? "rgba(16, 185, 129, 0.1)"
+                            : formMessageType === "pending"
+                              ? "rgba(56, 189, 248, 0.1)"
+                              : "rgba(248, 113, 113, 0.1)",
                         border: `1px solid ${formMessageType === "success" ? "rgba(16, 185, 129, 0.3)" : formMessageType === "pending" ? "rgba(56, 189, 248, 0.3)" : "rgba(248, 113, 113, 0.3)"}`,
-                        color: formMessageType === "success" ? "#10b981" : formMessageType === "pending" ? "#7dd3fc" : "#fca5a5",
+                        color:
+                          formMessageType === "success"
+                            ? "#10b981"
+                            : formMessageType === "pending"
+                              ? "#7dd3fc"
+                              : "#fca5a5",
                         fontSize: "14px",
                         display: "flex",
                         gap: "8px",
                         alignItems: "center",
                       }}
                     >
-                      <i className={`fa-solid ${formMessageType === "success" ? "fa-circle-check" : formMessageType === "pending" ? "fa-envelope" : "fa-circle-exclamation"}`} />
+                      <i
+                        className={`fa-solid ${formMessageType === "success" ? "fa-circle-check" : formMessageType === "pending" ? "fa-envelope" : "fa-circle-exclamation"}`}
+                      />
                       {formMessage}
                     </div>
                   )}
 
                   <div className="contact-form-fields">
-                  <input
-                    type="text"
-                    name="_honey"
-                    tabIndex="-1"
-                    autoComplete="off"
-                    aria-hidden="true"
-                    style={{ display: "none" }}
-                  />
-                  <div className="contact-field">
-                    <label
-                      htmlFor="contact-name"
-                      className="contact-field-label"
-                    >
-                      Your name
-                    </label>
                     <input
-                      id="contact-name"
-                      name="name"
                       type="text"
-                      placeholder="e.g. Alex Morgan"
-                      autoComplete="name"
-                      required
-                      className="contact-field-input"
+                      name="_honey"
+                      tabIndex="-1"
+                      autoComplete="off"
+                      aria-hidden="true"
+                      style={{ display: "none" }}
                     />
-                  </div>
+                    <div className="contact-field">
+                      <label
+                        htmlFor="contact-name"
+                        className="contact-field-label"
+                      >
+                        Your name
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        placeholder="e.g. Alex Morgan"
+                        autoComplete="name"
+                        required
+                        className="contact-field-input"
+                      />
+                    </div>
 
-                  <div className="contact-field">
-                    <label
-                      htmlFor="contact-email"
-                      className="contact-field-label"
-                    >
-                      Email address
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      placeholder="you@example.com"
-                      autoComplete="email"
-                      required
-                      className="contact-field-input"
-                    />
-                  </div>
+                    <div className="contact-field">
+                      <label
+                        htmlFor="contact-email"
+                        className="contact-field-label"
+                      >
+                        Email address
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        autoComplete="email"
+                        required
+                        className="contact-field-input"
+                      />
+                    </div>
 
-                  <div className="contact-field contact-field-message">
-                    <label
-                      htmlFor="contact-message"
-                      className="contact-field-label"
-                    >
-                      What can I help with?
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      placeholder="A short note about your project, goals, or timeline is plenty."
-                      rows="4"
-                      required
-                      className="contact-field-input"
-                      style={{ resize: "vertical", minHeight: "120px" }}
-                    />
-                  </div>
+                    <div className="contact-field contact-field-message">
+                      <label
+                        htmlFor="contact-message"
+                        className="contact-field-label"
+                      >
+                        What can I help with?
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        placeholder="A short note about your project, goals, or timeline is plenty."
+                        rows="4"
+                        required
+                        className="contact-field-input"
+                        style={{ resize: "vertical", minHeight: "120px" }}
+                      />
+                    </div>
                   </div>
 
                   <button
@@ -5166,22 +5279,46 @@ export default function PortfolioPage() {
       <footer id="portfolio-footer" className="portfolio-footer">
         <div className="portfolio-footer__main">
           <div className="portfolio-footer__intro">
-            <a className="portfolio-footer__brand" href="#home" aria-label="Manish Kumar, back to home">
-              <span className="portfolio-footer__monogram" aria-hidden="true">MK</span>
-              <span>Manish Kumar<small>Full-Stack Developer</small></span>
+            <a
+              className="portfolio-footer__brand"
+              href="#home"
+              aria-label="Manish Kumar, back to home"
+            >
+              <span className="portfolio-footer__monogram" aria-hidden="true">
+                MK
+              </span>
+              <span>
+                Manish Kumar<small>Full-Stack Developer</small>
+              </span>
             </a>
-            <p>Building reliable web applications and thoughtful AI-powered experiences for real-world problems.</p>
+            <p>
+              Building reliable web applications and thoughtful AI-powered
+              experiences for real-world problems.
+            </p>
             <div className="portfolio-footer__socials">
-              <a href="https://github.com/manish25er-2003/" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <a
+                href="https://github.com/manish25er-2003/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+              >
                 <i className="fa-brands fa-github" aria-hidden="true" />
               </a>
-              <a href="https://linkedin.com/in/manish-kumar" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <a
+                href="https://linkedin.com/in/manish-kumar"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
                 <i className="fa-brands fa-linkedin-in" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <nav className="portfolio-footer__column" aria-label="Footer sections">
+          <nav
+            className="portfolio-footer__column"
+            aria-label="Footer sections"
+          >
             <h2>Explore</h2>
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
@@ -5201,14 +5338,27 @@ export default function PortfolioPage() {
 
           <div className="portfolio-footer__column portfolio-footer__contact">
             <h2>Get in touch</h2>
-            <a href="mailto:manish25er@gmail.com"><i className="fa-regular fa-envelope" aria-hidden="true" />manish25er@gmail.com</a>
-            <a href="tel:+917087338600"><i className="fa-solid fa-phone" aria-hidden="true" />+91 70873 38600</a>
-            <a href="#contact" className="portfolio-footer__contact-link">Let’s talk about your project <span aria-hidden="true">↗</span></a>
+            <a href="mailto:manish25er@gmail.com">
+              <i className="fa-regular fa-envelope" aria-hidden="true" />
+              manish25er@gmail.com
+            </a>
+            <a href="tel:+917087338600">
+              <i className="fa-solid fa-phone" aria-hidden="true" />
+              +91 70873 38600
+            </a>
+            <a href="#contact" className="portfolio-footer__contact-link">
+              Let’s talk about your project <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
         <div className="portfolio-footer__bottom">
-          <span>© {new Date().getFullYear()} Manish Kumar · Full-Stack Developer &amp; AI Solutions Engineer</span>
-          <a href="#home" aria-label="Back to top">Back to top ↑</a>
+          <span>
+            © {new Date().getFullYear()} Manish Kumar · Full-Stack Developer
+            &amp; AI Solutions Engineer
+          </span>
+          <a href="#home" aria-label="Back to top">
+            Back to top ↑
+          </a>
         </div>
       </footer>
     </div>

@@ -3287,12 +3287,14 @@ main #projects .projects-section-heading {
 main #projects .projects-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: clamp(18px, 2vw, 32px);
+  align-items: stretch;
   min-width: 0;
   width: 100%;
 }
 
 main #projects .project-card {
   min-width: 0;
+  height: 100%;
 }
 
 main #projects .project-card-image {
@@ -3517,10 +3519,14 @@ main > section#careerpilot-showcase .careerpilot-showcase-layout {
 }
 
 main #projects .project-card-content {
-  padding-bottom: 20px !important;
+  padding: 24px 24px 30px !important;
 }
 
 @media (max-width: 767px) {
+  main #projects .project-card-content {
+    padding: 20px 20px 26px !important;
+  }
+
   main > section#about,
   main > section#experience,
   main > section#education.education-section,
