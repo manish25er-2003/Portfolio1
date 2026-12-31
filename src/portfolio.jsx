@@ -36,7 +36,7 @@ const skillGroups = [
   },
   {
     title: "Database",
-    items: ["MySQL", "MongoDB", "Firebase"],
+    items: ["MySQL", "MongoDB", "Firebase", "Supabase"],
     icon: "🗄️",
     color: "purple",
   },
@@ -61,8 +61,6 @@ const aiTools = [
   { name: "ChatGPT", icon: "🟢", color: "emerald" },
   { name: "Gemini", icon: "🔷", color: "indigo" },
   { name: "Claude", icon: "🟠", color: "orange" },
-  { name: "Figma", icon: "🩷", color: "pink" },
-  { name: "Notion", icon: "⚪", color: "slate" },
 ];
 
 const projects = [
@@ -81,7 +79,7 @@ const projects = [
     category: "Restaurant QR Ordering",
     description:
       "A digital restaurant menu that lets guests scan a QR code, browse menu items, and place an order from their phone.",
-    technologies: ["React.js", "Firebase"],
+    technologies: ["React Frontend", "Supabase Backend"],
     image: qrFoodOrderProjectImage,
     liveUrl: "https://qrfoodorder.manishpro.in",
     ctaLabel: "View Project",
@@ -4683,7 +4681,7 @@ export default function PortfolioPage() {
                   margin: "0 0 18px 0",
                 }}
               >
-                Latest Project
+                Latest Projects
               </h3>
               <div
                 style={{
@@ -4696,15 +4694,63 @@ export default function PortfolioPage() {
               />
             </div>
 
-            <div
-              className="projects-grid"
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-                gap: "32px",
-              }}
-            >
-              {projects.slice(0, 2).map((project) => (
+            <div className="projects-layout">
+              <aside className="projects-intro">
+                <span className="projects-intro-eyebrow">Portfolio</span>
+                <h3>Featured Projects</h3>
+                <p className="projects-intro-description">
+                  Building high-impact digital solutions that solve real-world
+                  problems through AI, modern web architectures, and seamless
+                  user experiences.
+                </p>
+
+                <div className="projects-intro-meta">
+                  <span>
+                    <i className="fa-solid fa-wave-square" aria-hidden="true" />
+                    2 Active Projects • 2024–2025
+                  </span>
+                </div>
+
+                <div className="projects-core-stack">
+                  <h4>Core Stack</h4>
+                  <p>
+                    Laravel <span aria-hidden="true">•</span> React{" "}
+                    <span aria-hidden="true">•</span> Supabase{" "}
+                    <span aria-hidden="true">•</span> MySQL{" "}
+                    <span aria-hidden="true">•</span> OpenAI API{" "}
+                    <span aria-hidden="true">•</span> Google AI Studio API
+                  </p>
+                </div>
+
+                <div className="projects-intro-cta">
+                  <div className="projects-intro-cta-label">
+                    <i className="fa-regular fa-comments" aria-hidden="true" />
+                    <div>
+                      <strong>Looking for customized solutions?</strong>
+                      <span>Let&apos;s discuss your next project.</span>
+                    </div>
+                  </div>
+                  <div className="projects-intro-actions">
+                    <a href="#contact">Get in Touch</a>
+                    <span aria-hidden="true">or</span>
+                    <a href="#careerpilot-showcase">View All Work</a>
+                  </div>
+                </div>
+
+                <div className="projects-intro-status">
+                  <span>
+                    <i className="fa-solid fa-check" aria-hidden="true" />
+                    Tested &amp; Deployed
+                  </span>
+                  <span>
+                    <i className="fa-solid fa-check" aria-hidden="true" />
+                    Responsive Web &amp; Mobile
+                  </span>
+                </div>
+              </aside>
+
+              <div className="projects-grid">
+                {projects.slice(0, 2).map((project) => (
                 <div
                   key={project.title}
                   className="glass-card project-card"
@@ -4957,6 +5003,7 @@ export default function PortfolioPage() {
                   </div>
                 </div>
               ))}
+              </div>
             </div>
             <div className="projects-footer-jump-wrap">
               <a className="projects-footer-jump" href="#portfolio-footer">
